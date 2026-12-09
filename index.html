@@ -53,7 +53,7 @@ nav a{position:relative}nav a::after{content:"";position:absolute;left:0;bottom:
 <header><a class="brand" href="#/"><span class="dot"></span><span id="nm"></span></a>
 <nav><a href="#/giving">Give</a><a href="#/groups">Groups</a><a href="#/serve">Serve</a><a href="#/events">Events</a><a href="#/about">About</a></nav></header>
 <main id="app"></main>
-<footer>© <span id="y"></span> <span id="ft"></span></footer>
+<footer>© <span id="y"></span> <span id="ft"></span><div id="soc" style="margin-top:8px"></div></footer>
 <script>
 const $=s=>document.querySelector(s),e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const TH={dark:["#0a0a0a","#1a1a1a","#f4f4f4","#b5b5b5"],light:["#ffffff","#f1f1f1","#111111","#555555"],midnight:["#050b1f","#0d1a3d","#eef2ff","#9fb0d8"],forest:["#07140c","#10281a","#eefaf0","#9ccaa8"],sunset:["#1a0b0b","#2e1414","#fff3ec","#d9a99a"],royal:["#120a1f","#211236","#f6efff","#b9a5d6"]};
@@ -61,22 +61,25 @@ function theme(s){const r=document.documentElement.style,t=TH[s.theme]||TH.dark,
 ["bg","panel","text","muted"].forEach((k,i)=>r.setProperty("--"+k,t[i]));r.setProperty("--ac",s.accent||"#f26a1b");
 r.setProperty("--r",{sharp:"4px",round:"16px",pill:"32px"}[s.corners]||"16px");r.setProperty("--hf",`'${hf}'`);r.setProperty("--bf",`'${bf}'`);
 const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+[...new Set([hf,bf])].map(f=>"family="+f.replace(/ /g,"+")+":wght@400;700").join("&")+"&display=swap";document.head.appendChild(l);
+document.title=s.churchName;$("#nm").textContent=s.churchName;$("#ft").textContent=s.footer;
+$("#soc").innerHTML=[["facebook","Facebook"],["youtube","YouTube"]].filter(x=>s[x[0]]).map(x=>`<a href="${e(s[x[0]])}" target="_blank" rel="noopener">${x[1]}</a>`).join(" · ");
 document.body.dataset.layout=s.cardLayout||"grid";document.body.dataset.hero=s.heroStyle||"full"}
 const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.12});
 addEventListener("scroll",()=>document.querySelector("header").classList.toggle("sm",scrollY>40),{passive:true});
 function reveal(){document.querySelectorAll(".card,.head,.facts,.det p,.empty,.blk,.pimg,.ph").forEach(x=>{x.classList.add("rv");io.observe(x)})}
+addEventListener("message",ev=>{if(ev.data&&ev.data.preview){D=ev.data.preview;theme(D.site);route()}});
 let D;const bg=(u,c)=>u?`background-image:linear-gradient(#0003,#000a),url('${e(u)}')`:`background:${c||"var(--ac)"}`;
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;const s=d.site;
 theme(s);
 document.title=s.churchName;$("#nm").textContent=s.churchName;$("#ft").textContent=s.footer;$("#y").textContent=new Date().getFullYear();
 addEventListener("hashchange",route);route()}).catch(()=>$("#app").innerHTML='<div class="empty" style="margin:60px auto">Could not load data.json. Open this site from GitHub Pages or a local server.</div>');
 const cards=(list,k,col)=>list.length?`<div class="grid">${list.map(i=>`<a class="card" href="#/${k}/${e(i.id)}" style="${bg(i.image,col&&i.color)};color:#fff"><div><small>${e(i.tag||"")}</small><h3>${e(i.name||i.title)}</h3><small>${e(i.tagline||i.date||"")}</small></div><span class="pill">Learn more</span></a>`).join("")}</div>`:"";
-function home(){const s=D.site;return`<div class="alert"><b>${e(s.announceTitle)}</b>${e(s.announceText)}</div>
+function home(){const s=D.site;return`${s.showBanner===false?"":`<div class="alert"><b>${e(s.announceTitle)}</b>${e(s.announceText)}</div>`}
 <div class="hero" style="${s.heroImage?`background-image:linear-gradient(180deg,#0002 40%,#161616),url('${e(s.heroImage)}')`:""}"><h1>${e(s.heroTitle)}</h1>
 <div class="hero-bar"><div><h2>${e(s.churchName)}</h2><p>${e(s.heroSub)}</p></div><div><a class="btn" href="#/s/ministries">Get connected</a><a class="btn alt" href="#/s/events">Learn more</a></div></div></div>
 <section id="ministries"><div class="head"><h2>Our ministries</h2><p>Find a place to grow in faith and serve others.</p></div>${cards(D.ministries,"ministry",1)}</section>
 <section class="dark" id="events"><div class="head"><h2>Upcoming events</h2><p>Mark your calendar and bring someone with you.</p></div>${cards(D.events,"event")}</section>
-<section id="activities"><div class="head"><h2>Activities</h2><p>What we are doing together as a church.</p></div>${D.activities.length?cards(D.activities,"activity"):'<div class="empty"><b>Activities are coming soon</b><br>Check back for updates.</div>'}</section>`}
+<section id="activities"><div class="head"><h2>Activities</h2><p>What we are doing together as a church.</p></div>${D.activities.length?cards(D.activities,"activity"):'<div class="empty"><b>Activities are coming soon</b><br>Check back for updates.</div>'}</section>${visit(s)}`}
 function detail(k,id){const L={ministry:D.ministries,event:D.events,activity:D.activities,group:D.groups}[k]||[],i=L.find(x=>x.id==id);
 if(!i)return'<div class="det"><a class="back" href="#/">Back home</a><h1>Page not found</h1></div>';
 const f=(l,v)=>`<div><small>${l}</small><b>${e(v||"To be announced")}</b></div>`;
@@ -86,6 +89,7 @@ return`<div class="det-hero" style="${bg(i.image,i.color)}"><h1>${e(i.name||i.ti
 const sr=()=>'<input class="search" placeholder="Search..." oninput="flt(this.value)">';
 window.flt=v=>document.querySelectorAll("#app .card").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(v.toLowerCase())?"":"none");
 const em=t=>`<div class="empty"><b>${t}</b><br>Check back soon.</div>`;
+const visit=s=>(s.times||s.address||s.contact)?`<section class="dark"><div class="head"><h2>Visit us</h2></div><div class="grid">${[["Service times",s.times],["Where",s.address],["Contact",s.contact]].filter(x=>x[1]).map(x=>`<div class="blk"><h3>${x[0]}</h3><p>${e(x[1])}</p></div>`).join("")}</div></section>`:"";
 const PG={
 about(){const a=D.about||{};return`<div class="det-hero" style="${bg(a.image)}"><h1>${e(a.heroTitle)}</h1></div>
 <section><div class="head"><h2>${e(a.mission)}</h2><p>${e(a.intro)}</p></div></section>

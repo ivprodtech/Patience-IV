@@ -13,7 +13,13 @@
   "bodyFont": "DM Sans",
   "cardLayout": "grid",
   "heroStyle": "full",
-  "corners": "round"
+  "corners": "round",
+  "showBanner": true,
+  "times": "",
+  "address": "",
+  "contact": "",
+  "facebook": "",
+  "youtube": ""
  },
  "ministries": [
   {
