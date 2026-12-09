@@ -1,71 +1,101 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin</title>
+<title>Church Admin</title>
 <style>
-:root{--ac:#f26a1b}*{box-sizing:border-box;margin:0}
-body{font-family:system-ui,sans-serif;background:#f3f4f6;color:#111;display:grid;grid-template-columns:220px 1fr;min-height:100vh}
-aside{background:#111;color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh}
-aside h1{font-size:1.1rem;margin:0 8px 20px}
-aside button{display:block;width:100%;text-align:left;background:none;border:0;color:#ccc;padding:11px 12px;border-radius:8px;font-size:1rem;cursor:pointer}
-aside button.on,aside button:hover{background:#2a2a2a;color:#fff}
-main{padding:28px;max-width:980px}
-.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px;flex-wrap:wrap}
-.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:700;font-size:1rem;cursor:pointer}
-.btn.g{background:#e5e7eb;color:#111}.btn.r{background:#fee2e2;color:#b91c1c}
-.box{background:#fff;border-radius:14px;padding:22px;box-shadow:0 1px 3px #0001;margin-bottom:18px}
-.split{display:grid;grid-template-columns:230px 1fr;gap:18px}
-.list button{display:block;width:100%;text-align:left;background:#fff;border:2px solid transparent;border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;font-size:.95rem}
-.list button.on{border-color:var(--ac)}
-label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 5px}
-input[type=text],input[type=password],textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
-select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:inherit}textarea{min-height:120px}input[type=color]{width:60px;height:38px;border:0;background:none}
-.img{display:flex;gap:14px;align-items:center}.img div{width:140px;height:80px;border-radius:8px;background:#e5e7eb center/cover}
-.hint{color:#6b7280;font-size:.85rem;margin-top:4px}
-#toast{position:fixed;bottom:20px;right:20px;background:#111;color:#fff;padding:14px 20px;border-radius:10px;display:none;max-width:340px}
-@media(max-width:800px){body{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;flex-wrap:wrap}aside button{width:auto}.split{grid-template-columns:1fr}}
+:root{--ac:#f26a1b;--bd:#e5e7eb}*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 system-ui,sans-serif;background:#f4f5f7;color:#111;height:100vh;display:flex;overflow:hidden}
+aside{width:210px;flex:none;background:#111;color:#fff;padding:16px 10px;overflow:auto}
+aside h1{font-size:1rem;margin:4px 10px 16px}aside button{display:block;width:100%;text-align:left;background:none;border:0;color:#bbb;padding:10px 12px;border-radius:9px;font:inherit;cursor:pointer;margin-bottom:2px}
+aside button.on,aside button:hover{background:#262626;color:#fff}
+.col{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 22px;background:#fff;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.top h2{font-size:1.15rem}#st{font-size:.85rem;color:#16a34a;margin-left:10px}#st.d{color:var(--ac);font-weight:700}
+.row{flex:1;display:flex;min-height:0}#ed{flex:1;overflow:auto;padding:22px;min-width:0}#pvw{width:42%;border-left:1px solid var(--bd);background:#fff}#pvw iframe{width:100%;height:100%;border:0}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.g{background:#e5e7eb;color:#111}.btn.r{background:#fee2e2;color:#b91c1c}.btn:hover{filter:brightness(.95)}
+.box{background:#fff;border-radius:14px;padding:20px;box-shadow:0 1px 3px #0001;margin-bottom:16px}
+.f{margin-bottom:16px}.f>label{display:block;font-weight:600;margin-bottom:6px}.sec{margin:22px 0 12px;padding-top:14px;border-top:1px solid var(--bd);font-size:1rem;color:#555}.sec:first-child{border:0;margin-top:0}
+input[type=text],input[type=password],textarea,select{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:9px;font:inherit;background:#fff}textarea{min-height:110px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:2px solid var(--bd);background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;font:inherit;display:flex;align-items:center;gap:8px}.chip.on{border-color:var(--ac);background:#fff4ed;font-weight:700}.chip i{width:18px;height:18px;border-radius:50%;border:1px solid #8884}
+.sw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sw b{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #8886}input[type=color]{width:44px;height:36px;border:0;background:none;padding:0}
+.drop{display:flex;gap:14px;align-items:center;border:2px dashed #cbd5e1;border-radius:12px;padding:12px}.th{width:130px;height:78px;border-radius:8px;background:#e5e7eb center/cover;flex:none}
+.hint{color:#6b7280;font-size:.85rem;margin-top:4px}.up input{display:none}
+.split{display:grid;grid-template-columns:230px 1fr;gap:16px}.li{background:#fff;border:2px solid transparent;border-radius:10px;padding:8px;margin-bottom:6px;display:flex;gap:10px;align-items:center;cursor:pointer;width:100%;text-align:left;font:inherit}.li.on{border-color:var(--ac)}.li .th{width:42px;height:42px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.stat{background:#fff;border-radius:14px;padding:16px;cursor:pointer;box-shadow:0 1px 3px #0001}.stat b{font-size:1.8rem;display:block}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tg{display:flex;gap:8px;align-items:center}
+#toast{position:fixed;bottom:20px;right:20px;background:#111;color:#fff;padding:13px 18px;border-radius:10px;display:none;max-width:340px;z-index:9}
+@media(max-width:1250px){#pvw{display:none}}
+@media(max-width:800px){body{display:block;overflow:auto;height:auto}aside{width:auto;display:flex;flex-wrap:wrap;padding:8px}aside h1{display:none}aside button{width:auto}.split{grid-template-columns:1fr}#ed{overflow:visible}.row{display:block}}
 </style></head><body>
-<aside><h1>Church admin</h1><div id="tabs"></div></aside>
-<main><div class="bar"><h2 id="title"></h2><div><a class="btn g" href="index.html" target="_blank" style="text-decoration:none;display:inline-block">View site</a> <button class="btn" onclick="publish()">Publish changes</button></div></div><div id="view"></div></main>
+<aside><h1>⛪ Church admin</h1><div id="tabs"></div></aside>
+<div class="col"><div class="top"><div><b id="title" style="font-size:1.15rem"></b><span id="st"></span></div><div><button class="btn g" onclick="tp()">👁 Live preview</button> <a class="btn g" href="index.html" target="_blank">View site</a> <button class="btn" onclick="publish()">Publish changes</button></div></div>
+<div class="row"><div id="ed"></div><div id="pvw"><iframe id="fr" src="index.html" onload="pv()"></iframe></div></div></div>
 <div id="toast"></div>
 <script>
-const $=s=>document.querySelector(s);
-const F={site:[["churchName","Church name"],["heroTitle","Big headline"],["heroSub","Subtitle"],["heroImage","Background picture","img"],["accent","Main color","color"],["theme","Theme (colors)","sel:dark|light|midnight|forest|sunset|royal"],["headFont","Heading font","font"],["bodyFont","Text font","font"],["cardLayout","Card layout","sel:grid|list|big"],["heroStyle","Top banner layout","sel:full|compact|left"],["corners","Corner style","sel:sharp|round|pill"],["announceTitle","Yellow banner title"],["announceText","Yellow banner text"],["footer","Footer text"]],
-ministries:[["name","Ministry name"],["tagline","Short line"],["color","Card color","color"],["head","Head of ministry"],["cohead","Co-head"],["meets","When it meets"],["description","About this ministry","area"],["image","Picture","img"]],
-events:[["title","Event name"],["tag","Small label"],["date","Date and time"],["place","Place"],["description","Details","area"],["image","Picture","img"]]};
-F.activities=F.events;F.ministries.push(["signup","Sign-up link (optional)"]);
-F.groups=[["name","Group name"],["tagline","Short line"],["color","Card color","color"],["leader","Leader"],["day","Day and time"],["place","Place"],["description","About this group","area"],["image","Picture","img"]];
-F.about=[["heroTitle","Page title"],["image","Top picture","img"],["mission","Mission statement"],["intro","Intro text","area"],["beliefs","Our beliefs","area"],["values","Our values","area"],["pastorName","Pastor names"],["pastorText","About the pastors","area"],["pastorImage","Pastor photo","img"],["expect","What to expect","area"]];
-F.giving=[["title","Page title"],["intro","Intro text","area"],["link","Online giving link (optional)"],["details","Giving instructions","area"]];
-const SG=["site","about","giving"];
-const FONTS=["DM Sans", "Playfair Display", "Montserrat", "Poppins", "Roboto", "Open Sans", "Lato", "Oswald", "Raleway", "Merriweather", "Lora", "Nunito", "Inter", "Bebas Neue", "Anton", "Cinzel", "Cormorant Garamond", "Abril Fatface", "Pacifico", "Dancing Script", "Caveat", "Lobster", "Righteous", "Archivo Black", "Rubik", "Work Sans", "Quicksand", "Josefin Sans", "Libre Baskerville", "Crimson Text", "Spectral", "Bitter", "Space Grotesk", "Fredoka", "Permanent Marker", "Great Vibes", "Comfortaa", "Barlow Condensed", "Staatliches", "Alfa Slab One"];
-const lf=n=>{if(!n||document.getElementById("f"+n))return;const l=document.createElement("link");l.id="f"+n;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+n.replace(/ /g,"+")+":wght@400;700&display=swap";document.head.appendChild(l)};
-const fs=(v,k)=>{lf(v);return`<select onchange="o_('${k}',this.value)">${FONTS.map(f=>`<option ${f==v?"selected":""}>${f}</option>`).join("")}</select><div style="font:700 1.6rem '${v}',serif;margin-top:8px">Welcome to our church</div>`};
-const ss=(v,k,t)=>`<select onchange="o_('${k}',this.value)">${t.slice(4).split("|").map(x=>`<option ${x==v?"selected":""}>${x}</option>`).join("")}</select>`;
-const T={site:"Site & background",about:"About page",giving:"Giving page",ministries:"Ministries (Serve)",groups:"Groups",events:"Events",activities:"Activities",conn:"Publish settings"};
-let S,tab="site",sel=0,cfg=JSON.parse(localStorage.getItem("cfg")||'{"repo":"","token":""}');
-const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",4500)};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TH={dark:"#0a0a0a",light:"#ffffff",midnight:"#0d1a3d",forest:"#10281a",sunset:"#2e1414",royal:"#211236"},PRE=["#f26a1b","#e11d48","#2563eb","#16a34a","#9333ea","#0891b2","#ca8a04","#111111"];
+const FONTS=["DM Sans","Playfair Display","Montserrat","Poppins","Roboto","Open Sans","Lato","Oswald","Raleway","Merriweather","Lora","Nunito","Inter","Bebas Neue","Anton","Cinzel","Cormorant Garamond","Abril Fatface","Pacifico","Dancing Script","Caveat","Lobster","Righteous","Archivo Black","Rubik","Work Sans","Quicksand","Josefin Sans","Libre Baskerville","Crimson Text","Spectral","Bitter","Space Grotesk","Fredoka","Permanent Marker","Great Vibes","Comfortaa","Barlow Condensed","Staatliches","Alfa Slab One"];
+const EV=[["title","Name"],["tag","Small label"],["date","Date and time"],["place","Place"],["description","Details","area"],["image","Picture","img"]];
+const F={site:[["#","Top of the home page"],["heroTitle","Big headline"],["heroSub","Subtitle"],["heroImage","Background picture","img"],["showBanner","Show the yellow banner","toggle"],["announceTitle","Banner title"],["announceText","Banner text"],["#","Colors & fonts"],["accent","Main color","color"],["theme","Theme","theme"],["headFont","Heading font","font"],["bodyFont","Text font","font"],["#","Layout"],["cardLayout","Card layout","sel:grid|list|big"],["heroStyle","Top banner layout","sel:full|compact|left"],["corners","Corner style","sel:sharp|round|pill"],["#","Church info (home page and footer)"],["churchName","Church name"],["times","Service times","area"],["address","Address"],["contact","Phone or email"],["facebook","Facebook link"],["youtube","YouTube link"],["footer","Footer text"]],
+ministries:[["name","Ministry name"],["tagline","Short line"],["color","Card color","color"],["head","Head of ministry"],["cohead","Co-head"],["meets","When it meets"],["description","About this ministry","area"],["image","Picture","img"],["signup","Sign-up link (optional)"]],
+groups:[["name","Group name"],["tagline","Short line"],["color","Card color","color"],["leader","Leader"],["day","Day and time"],["place","Place"],["description","About this group","area"],["image","Picture","img"]],
+about:[["heroTitle","Page title"],["image","Top picture","img"],["mission","Mission statement"],["intro","Intro text","area"],["beliefs","Our beliefs","area"],["values","Our values","area"],["pastorName","Pastor names"],["pastorText","About the pastors","area"],["pastorImage","Pastor photo","img"],["expect","What to expect","area"]],
+giving:[["title","Page title"],["intro","Intro text","area"],["link","Online giving link (optional)"],["details","Giving instructions","area"]],events:EV,activities:EV};
+const SG=["site","about","giving"],KIND={ministries:"ministry",groups:"group",events:"event",activities:"activity"};
+const TABS=[["home","🏠","Dashboard"],["site","🎨","Look & feel"],["about","ℹ️","About page"],["giving","💝","Giving page"],["ministries","🙌","Ministries (Serve)"],["groups","👥","Groups"],["events","📅","Events"],["activities","⭐","Activities"],["conn","🔑","Publish settings"]];
+const PH={site:"#/",home:"#/",about:"#/about",giving:"#/giving",ministries:"#/serve",groups:"#/groups",events:"#/events",activities:"#/events"};
+let S,tab="home",sel=0,q="",dirty=0,cfg=JSON.parse(localStorage.getItem("cfg")||'{"repo":"ivprodtech/Patience-IV","token":""}'),tm;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(tm);tm=setTimeout(()=>t.style.display="none",5000)};
 const api=(p,m="GET",b)=>fetch(`https://api.github.com/repos/${cfg.repo}/contents/${p}`,{method:m,headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json"},body:b&&JSON.stringify(b)});
-async function load(){try{S=await (await fetch("data.json?"+Date.now())).json()}catch{S={site:{},about:{},giving:{},groups:[],ministries:[],events:[],activities:[]};toast("Could not load data.json. Open admin from your GitHub Pages site.")}S.about=S.about||{};S.giving=S.giving||{};S.groups=S.groups||[];draw()}
-function draw(){$("#tabs").innerHTML=Object.keys(T).map(k=>`<button class="${k==tab?"on":""}" onclick="tab='${k}';sel=0;draw()">${T[k]}</button>`).join("");$("#title").textContent=T[tab];
-if(tab=="conn")return conn();
-const fields=(o,path)=>F[tab].map(([k,l,t])=>`<label>${l}</label>`+(t=="font"?fs(o[k],k):(t||"").startsWith("sel:")?ss(o[k],k,t):t=="img"?`<div class="img"><div style="background-image:url('${o[k]||""}')"></div><input type="file" accept="image/*" onchange="pic(this,'${k}')">${o[k]?`<button class="btn g" onclick="o_('${k}','')">Remove</button>`:""}</div>`:t=="color"?`<input type="color" value="${o[k]||"#f26a1b"}" onchange="o_('${k}',this.value,1)">`:t=="area"?`<textarea oninput="o_('${k}',this.value,1)">${esc(o[k])}</textarea>`:`<input type="text" value="${esc(o[k])}" oninput="o_('${k}',this.value,1)">`)).join("");
-if(SG.includes(tab)){$("#view").innerHTML=`<div class="box">${fields(S[tab])}</div>`;return}
-const L=S[tab],o=L[sel];
-$("#view").innerHTML=`<div class="split"><div class="list">${L.map((x,i)=>`<button class="${i==sel?"on":""}" onclick="sel=${i};draw()">${esc(x.name||x.title||"Untitled")}</button>`).join("")}<button class="btn" style="width:100%;text-align:center;color:#fff" onclick="add()">+ Add new</button></div>
-<div>${o?`<div class="box">${fields(o)}<br><button class="btn r" onclick="del()">Delete this</button></div>`:`<div class="box">Nothing here yet. Click "+ Add new".</div>`}</div></div>`}
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const cur=()=>SG.includes(tab)?S[tab]:S[tab][sel];
-function o_(k,v,quiet){cur()[k]=v;if(!quiet)draw()}
-function add(){S[tab].push({id:"n"+Date.now().toString(36),[tab=="events"||tab=="activities"?"title":"name"]:"New item",color:"#f26a1b",description:"",image:""});sel=S[tab].length-1;draw()}
-function del(){if(confirm("Delete this?")){S[tab].splice(sel,1);sel=0;draw()}}
-function pic(inp,k){const f=inp.files[0];if(!f)return;const im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);o_(k,c.toDataURL("image/jpeg",.82))};im.src=URL.createObjectURL(f)}
-function conn(){$("#view").innerHTML=`<div class="box"><label>GitHub repository</label><input type="text" id="r" placeholder="your-username/your-repo" value="${esc(cfg.repo)}"><label>GitHub token</label><input type="password" id="t" value="${esc(cfg.token)}">
-<p class="hint">Create a token at GitHub → Settings → Developer settings → Fine-grained tokens. Choose only this repository and set Contents to Read and write. The token is saved only in this browser. Only people with it can publish.</p><br><button class="btn" onclick="cfg={repo:$('#r').value.trim(),token:$('#t').value.trim()};localStorage.setItem('cfg',JSON.stringify(cfg));toast('Saved')">Save</button> <button class="btn g" onclick="dl()">Download data.json instead</button></div>`}
+const nm=x=>x.name||x.title||"Untitled",cur=()=>SG.includes(tab)?S[tab]:S[tab][sel];
+async function load(){try{S=await(await fetch("data.json?"+Date.now())).json()}catch{S={site:{}};toast("Could not load data.json. Open this page from your website address.")}
+["about","giving"].forEach(k=>S[k]=S[k]||{});["groups","ministries","events","activities"].forEach(k=>S[k]=S[k]||[]);if(innerWidth<1250)$("#pvw").style.display="none";draw()}
+function stat(){$("#st").textContent=dirty?"● Unsaved changes":"✓ All published";$("#st").className=dirty?"d":""}
+function pv(){try{$("#fr").contentWindow.postMessage({preview:JSON.parse(JSON.stringify(S))},"*")}catch{}}
+function pvTo(){try{const o=!SG.includes(tab)&&KIND[tab]&&S[tab][sel];$("#fr").contentWindow.location.hash=o?`#/${KIND[tab]}/${o.id}`:PH[tab]||"#/"}catch{}}
+function tp(){const p=$("#pvw");p.style.display=getComputedStyle(p).display=="none"?"block":"none";if(innerWidth<1250)p.style.cssText="display:block;position:fixed;inset:60px 0 0 30%;z-index:5;width:70%"}
+const lf=n=>{if(!n||document.getElementById("f"+n))return;const l=document.createElement("link");l.id="f"+n;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+n.replace(/ /g,"+")+":wght@400;700&display=swap";document.head.appendChild(l)};
+function set(k,v,quiet){cur()[k]=v;dirty=1;stat();clearTimeout(set.t);set.t=setTimeout(pv,150);if(!quiet)draw()}
+const chips=(k,v,list,dot)=>`<div class="chips">${list.map(x=>`<button class="chip ${x==v?"on":""}" onclick="set('${k}','${x}')">${dot?`<i style="background:${dot[x]}"></i>`:""}${x}</button>`).join("")}</div>`;
+function fld(o,[k,l,t]){if(k=="#")return`<h3 class="sec">${l}</h3>`;const v=o[k]??"";let h;
+if(t=="img")h=`<div class="drop" ondragover="event.preventDefault()" ondrop="event.preventDefault();pic(event.dataTransfer.files[0],'${k}')"><div class="th" style="background-image:url('${v}')"></div><div><label class="btn g up">Choose picture<input type="file" accept="image/*" onchange="pic(this.files[0],'${k}')"></label> ${v?`<button class="btn r" onclick="set('${k}','')">Remove</button>`:""}<div class="hint">or drag a picture here</div></div></div>`;
+else if(t=="color")h=`<div class="sw"><input type="color" value="${v||"#f26a1b"}" oninput="set('${k}',this.value,1)" onchange="draw()">${PRE.map(c=>`<b style="background:${c}" onclick="set('${k}','${c}')"></b>`).join("")}</div>`;
+else if(t=="toggle")h=`<label class="tg"><input type="checkbox" ${o[k]!==false?"checked":""} onchange="set('${k}',this.checked,1)"> Yes, show it</label>`;
+else if(t=="theme")h=chips(k,v||"dark",Object.keys(TH),TH);
+else if(t=="font"){lf(v);h=`<select onchange="set('${k}',this.value)">${FONTS.map(f=>`<option ${f==v?"selected":""}>${f}</option>`).join("")}</select><div style="font:700 1.5rem '${v}',serif;margin-top:8px">Welcome to our church</div>`}
+else if((t||"").startsWith("sel:"))h=chips(k,v,t.slice(4).split("|"));
+else if(t=="area")h=`<textarea oninput="set('${k}',this.value,1)">${esc(v)}</textarea>`;
+else h=`<input type="text" value="${esc(v)}" oninput="set('${k}',this.value,1)">`;
+return`<div class="f"><label>${l}</label>${h}</div>`}
+const fields=o=>F[tab].map(f=>fld(o,f)).join("");
+function go(t){tab=t;sel=0;q="";draw();pvTo()}
+function draw(){$("#tabs").innerHTML=TABS.map(([k,i,l])=>`<button class="${k==tab?"on":""}" onclick="go('${k}')">${i} ${l}</button>`).join("");$("#title").textContent=TABS.find(t=>t[0]==tab)[2];stat();
+if(tab=="home")return home();if(tab=="conn")return conn();
+if(SG.includes(tab)){$("#ed").innerHTML=`<div class="box">${fields(S[tab])}</div>`;return}
+const L=S[tab],o=L[sel],one=tab=="ministries"?"ministry":tab.replace(/s$/,"");
+$("#ed").innerHTML=`<div class="split"><div><input type="text" placeholder="Search..." value="${esc(q)}" oninput="q=this.value;lst()" style="margin-bottom:8px"><div id="lst"></div><button class="btn" style="width:100%" onclick="add()">+ Add ${one}</button></div>
+<div>${o?`<div class="box">${fields(o)}<div class="acts"><button class="btn g" onclick="mv(-1)">↑ Move up</button><button class="btn g" onclick="mv(1)">↓ Move down</button><button class="btn g" onclick="dup()">Duplicate</button><button class="btn r" onclick="del()">Delete</button></div></div>`:`<div class="box">Nothing here yet. Click "+ Add ${one}".</div>`}</div></div>`;lst()}
+function lst(){$("#lst").innerHTML=S[tab].map((x,i)=>nm(x).toLowerCase().includes(q.toLowerCase())?`<button class="li ${i==sel?"on":""}" onclick="sel=${i};draw();pvTo()"><div class="th" style="background:${x.image?`url('${x.image}') center/cover`:x.color||"#e5e7eb"}"></div>${esc(nm(x))}</button>`:"").join("")}
+function add(){S[tab].push({id:"n"+Date.now().toString(36),[["events","activities"].includes(tab)?"title":"name"]:"New item",color:"#f26a1b",description:"",image:""});sel=S[tab].length-1;dirty=1;draw();pv();pvTo()}
+function dup(){const c=JSON.parse(JSON.stringify(cur()));c.id="n"+Date.now().toString(36);(c.name!=null?c.name+=" (copy)":c.title+=" (copy)");S[tab].splice(sel+1,0,c);sel++;dirty=1;draw();pv()}
+function mv(d){const L=S[tab],j=sel+d;if(j<0||j>=L.length)return;[L[sel],L[j]]=[L[j],L[sel]];sel=j;dirty=1;draw();pv()}
+function del(){if(confirm("Delete this?")){S[tab].splice(sel,1);sel=0;dirty=1;draw();pv();pvTo()}}
+function pic(f,k){if(!f||!f.type.startsWith("image"))return;const im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);set(k,c.toDataURL("image/jpeg",.82))};im.src=URL.createObjectURL(f)}
+function home(){const c=[[cfg.token,"Connect to GitHub (Publish settings)"],[S.about.mission&&!/admin page/.test(S.about.mission),"Write your mission statement"],[S.about.pastorImage,"Add a pastor photo"],[S.site.times||S.site.address,"Add service times or address"],[S.ministries.some(m=>m.head),"Add a ministry head"],[S.groups.length,"Add your first group"],[S.events.some(e=>e.date),"Add an event date"],[S.giving.link||!/Add your/.test(S.giving.details||""),"Add giving instructions"]];
+$("#ed").innerHTML=`<div class="stats">${["ministries","groups","events","activities"].map(k=>`<div class="stat" onclick="go('${k}')"><b>${S[k].length}</b>${TABS.find(t=>t[0]==k)[2]}</div>`).join("")}</div>
+<div class="box"><h3 style="margin-bottom:10px">Quick actions</h3><div class="acts" style="margin:0"><button class="btn" onclick="go('events');add()">+ New event</button><button class="btn" onclick="go('activities');add()">+ New activity</button><button class="btn" onclick="go('groups');add()">+ New group</button><button class="btn g" onclick="go('site')">Change background</button></div></div>
+<div class="box"><h3 style="margin-bottom:10px">Setup checklist</h3>${c.map(([ok,t])=>`<div>${ok?"✅":"⬜"} ${t}</div>`).join("")}</div>`}
+function conn(){$("#ed").innerHTML=`<div class="box"><div class="f"><label>GitHub repository</label><input type="text" id="r" value="${esc(cfg.repo)}"></div><div class="f"><label>GitHub token</label><input type="password" id="t" value="${esc(cfg.token)}"><p class="hint">Create one at github.com/settings/personal-access-tokens/new. Choose only this repository, Contents: Read and write. Never share it with anyone. It stays only in this browser.</p></div>
+<div class="acts"><button class="btn" onclick="sv()">Save</button><button class="btn g" onclick="sv();test()">Test connection</button><button class="btn g" onclick="dl()">Download backup</button></div></div>`}
+function sv(){cfg={repo:$("#r").value.trim(),token:$("#t").value.trim()};localStorage.setItem("cfg",JSON.stringify(cfg));toast("Saved")}
+async function test(){const r=await fetch("https://api.github.com/repos/"+cfg.repo,{headers:{Authorization:"Bearer "+cfg.token}});toast(r.ok?"✅ Connected":"❌ Failed ("+r.status+"). Check repo name and token.")}
 function dl(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)]));a.download="data.json";a.click()}
 const b64=s=>btoa(unescape(encodeURIComponent(s)));
-async function publish(){if(!cfg.repo||!cfg.token){tab="conn";draw();return toast("Add your repository and token first.")}
-try{toast("Publishing...");let n=0;const up=async o=>{for(const k in o){const v=o[k];if(typeof v=="string"&&v.startsWith("data:")){const p=`img/${Date.now()}-${n++}.jpg`,r=await api(p,"PUT",{message:"Add image",content:v.split(",")[1]});if(!r.ok)throw Error("Image upload failed");o[k]=p}else if(v&&typeof v=="object")await up(v)}};await up(S);
+async function publish(){if(!cfg.repo||!cfg.token){go("conn");return toast("Add your repository and token first.")}
+try{toast("Publishing...");let n=0;const up=async o=>{for(const k in o){const v=o[k];if(typeof v=="string"&&v.startsWith("data:")){const p=`img/${Date.now()}-${n++}.jpg`,r=await api(p,"PUT",{message:"Add image",content:v.split(",")[1]});if(!r.ok)throw Error("Image upload failed ("+r.status+")");o[k]=p}else if(v&&typeof v=="object")await up(v)}};await up(S);
 const g=await api("data.json"),sha=g.ok?(await g.json()).sha:undefined,r=await api("data.json","PUT",{message:"Update site content",content:b64(JSON.stringify(S,null,1)),sha});
-if(!r.ok)throw Error((await r.json()).message);toast("Published. The site updates in about a minute.");draw()}catch(x){toast("Failed: "+x.message)}}
+if(!r.ok)throw Error((await r.json()).message);dirty=0;toast("✅ Published. The live site updates in about a minute.");draw()}catch(x){toast("❌ "+x.message)}}
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 load();
 </script></body></html>
