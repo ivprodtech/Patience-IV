@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS23 Patience IV</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--panel:#1a1a1a;--text:#f4f4f4;--muted:#b5b5b5;--ac:#f26a1b;--r:16px}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid #ffe600;outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid #2a2a2a;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;gap:16px}
+.brand{font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:10px}.dot{width:30px;height:30px;border-radius:50%;background:var(--ac)}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a:hover{color:var(--ac)}
+.alert{background:#ffe600;color:#111;padding:12px 5%}.alert b{display:block}
+.hero{margin:0 5%;border-radius:0 0 var(--r) var(--r);min-height:68vh;display:grid;place-items:center;text-align:center;position:relative;background:linear-gradient(180deg,transparent 50%,#161616),linear-gradient(160deg,var(--ac),#2a6a9a) center/cover}
+.hero h1{font-size:clamp(2.6rem,8vw,6.5rem);line-height:.95;letter-spacing:-.04em;padding:0 20px;text-shadow:0 2px 20px #0006}
+.hero-bar{position:absolute;bottom:0;left:0;right:0;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;text-align:left}
+.btn{display:inline-block;padding:11px 26px;border-radius:12px;font-weight:700;background:#fff;color:#111;margin-right:8px}.btn.alt{background:#3a3a3a;color:#fff}
+section{padding:70px 5%}.dark{background:var(--panel)}
+.head{text-align:center;max-width:700px;margin:0 auto 40px}.head h2{font-size:clamp(1.8rem,4vw,2.4rem)}.head p{color:var(--muted);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;max-width:1150px;margin:auto}
+.card{border-radius:var(--r);min-height:300px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;background-size:cover;background-position:center;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}.card small{opacity:.9}.card h3{font-size:1.4rem;line-height:1.25}
+.card .pill{align-self:flex-start;background:#000a;padding:9px 20px;border-radius:99px;font-weight:700;font-size:.9rem}
+.empty{max-width:700px;margin:auto;border:2px dashed #3a3a3a;border-radius:var(--r);padding:48px 24px;text-align:center;color:var(--muted)}
+.det-hero{margin:0 5%;min-height:46vh;border-radius:0 0 var(--r) var(--r);display:flex;align-items:flex-end;padding:36px;background-size:cover;background-position:center}
+.det-hero h1{font-size:clamp(2rem,6vw,4rem);line-height:1;text-shadow:0 2px 20px #000a}
+.det{max-width:860px;margin:auto;padding:40px 5% 80px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:24px 0}
+.facts div{background:var(--panel);border-radius:12px;padding:16px}.facts small{color:var(--muted);display:block}.facts b{font-size:1.1rem}
+.det p{font-size:1.1rem;margin-bottom:1em;white-space:pre-line}.back{color:var(--ac);font-weight:700;display:inline-block;margin-bottom:20px}
+footer{border-top:1px solid #2a2a2a;padding:36px 5%;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:700px){nav{gap:12px;font-size:.88rem}.brand{font-size:1rem}.split{grid-template-columns:1fr}}
+body{font-family:var(--bf,"DM Sans"),system-ui,sans-serif;transition:background .4s,color .4s}
+h1,h2,h3,.brand{font-family:var(--hf,"DM Sans"),system-ui,sans-serif}
+.hero,.det-hero{color:#fff}.det p{color:var(--text)!important}
+#app{animation:in .5s ease}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.hero h1,.hero-bar{animation:in 1s .15s both}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}.rv.on{opacity:1;transform:none}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 16px 34px #0007}
+.btn,.pill{transition:transform .2s,opacity .2s}.btn:hover{transform:scale(1.06)}.card:hover .pill{background:var(--ac)}
+header{transition:padding .3s,box-shadow .3s}header.sm{padding:7px 5%;box-shadow:0 4px 18px #0006}
+nav a{position:relative}nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--ac);transition:width .25s}nav a:hover::after{width:100%}
+[data-layout=list] .grid{grid-template-columns:1fr}[data-layout=list] .card{min-height:140px;flex-direction:row;align-items:center;gap:16px}
+[data-layout=big] .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}[data-layout=big] .card{min-height:400px}
+[data-hero=compact] .hero{min-height:36vh}[data-hero=left] .hero{place-items:center start;text-align:left;padding-left:6%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.ph{padding:70px 5% 30px;text-align:center;max-width:800px;margin:auto}.ph h1{font-size:clamp(2.2rem,6vw,3.6rem)}.ph p{color:var(--muted);margin-top:10px}
+.search{margin-top:22px;width:100%;max-width:420px;padding:12px 18px;border-radius:99px;border:1px solid #8886;background:var(--panel);color:var(--text);font:inherit}
+.blk{background:var(--panel);border-radius:var(--r);padding:28px}.dark .blk{background:var(--bg)}.blk p,.split p{color:var(--muted);white-space:pre-line;margin-top:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;max-width:1000px;margin:auto;align-items:center}.pimg{aspect-ratio:4/5;border-radius:var(--r);background-size:cover;background-position:center}
+.btn{box-shadow:inset 0 0 0 1px #8884}
+</style></head><body>
+<header><a class="brand" href="#/"><span class="dot"></span><span id="nm"></span></a>
+<nav><a href="#/giving">Give</a><a href="#/groups">Groups</a><a href="#/serve">Serve</a><a href="#/events">Events</a><a href="#/about">About</a></nav></header>
+<main id="app"></main>
+<footer>© <span id="y"></span> <span id="ft"></span></footer>
+<script>
+const $=s=>document.querySelector(s),e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TH={dark:["#0a0a0a","#1a1a1a","#f4f4f4","#b5b5b5"],light:["#ffffff","#f1f1f1","#111111","#555555"],midnight:["#050b1f","#0d1a3d","#eef2ff","#9fb0d8"],forest:["#07140c","#10281a","#eefaf0","#9ccaa8"],sunset:["#1a0b0b","#2e1414","#fff3ec","#d9a99a"],royal:["#120a1f","#211236","#f6efff","#b9a5d6"]};
+function theme(s){const r=document.documentElement.style,t=TH[s.theme]||TH.dark,hf=s.headFont||"DM Sans",bf=s.bodyFont||"DM Sans";
+["bg","panel","text","muted"].forEach((k,i)=>r.setProperty("--"+k,t[i]));r.setProperty("--ac",s.accent||"#f26a1b");
+r.setProperty("--r",{sharp:"4px",round:"16px",pill:"32px"}[s.corners]||"16px");r.setProperty("--hf",`'${hf}'`);r.setProperty("--bf",`'${bf}'`);
+const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+[...new Set([hf,bf])].map(f=>"family="+f.replace(/ /g,"+")+":wght@400;700").join("&")+"&display=swap";document.head.appendChild(l);
+document.body.dataset.layout=s.cardLayout||"grid";document.body.dataset.hero=s.heroStyle||"full"}
+const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.12});
+addEventListener("scroll",()=>document.querySelector("header").classList.toggle("sm",scrollY>40),{passive:true});
+function reveal(){document.querySelectorAll(".card,.head,.facts,.det p,.empty,.blk,.pimg,.ph").forEach(x=>{x.classList.add("rv");io.observe(x)})}
+let D;const bg=(u,c)=>u?`background-image:linear-gradient(#0003,#000a),url('${e(u)}')`:`background:${c||"var(--ac)"}`;
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;const s=d.site;
+theme(s);
+document.title=s.churchName;$("#nm").textContent=s.churchName;$("#ft").textContent=s.footer;$("#y").textContent=new Date().getFullYear();
+addEventListener("hashchange",route);route()}).catch(()=>$("#app").innerHTML='<div class="empty" style="margin:60px auto">Could not load data.json. Open this site from GitHub Pages or a local server.</div>');
+const cards=(list,k,col)=>list.length?`<div class="grid">${list.map(i=>`<a class="card" href="#/${k}/${e(i.id)}" style="${bg(i.image,col&&i.color)};color:#fff"><div><small>${e(i.tag||"")}</small><h3>${e(i.name||i.title)}</h3><small>${e(i.tagline||i.date||"")}</small></div><span class="pill">Learn more</span></a>`).join("")}</div>`:"";
+function home(){const s=D.site;return`<div class="alert"><b>${e(s.announceTitle)}</b>${e(s.announceText)}</div>
+<div class="hero" style="${s.heroImage?`background-image:linear-gradient(180deg,#0002 40%,#161616),url('${e(s.heroImage)}')`:""}"><h1>${e(s.heroTitle)}</h1>
+<div class="hero-bar"><div><h2>${e(s.churchName)}</h2><p>${e(s.heroSub)}</p></div><div><a class="btn" href="#/s/ministries">Get connected</a><a class="btn alt" href="#/s/events">Learn more</a></div></div></div>
+<section id="ministries"><div class="head"><h2>Our ministries</h2><p>Find a place to grow in faith and serve others.</p></div>${cards(D.ministries,"ministry",1)}</section>
+<section class="dark" id="events"><div class="head"><h2>Upcoming events</h2><p>Mark your calendar and bring someone with you.</p></div>${cards(D.events,"event")}</section>
+<section id="activities"><div class="head"><h2>Activities</h2><p>What we are doing together as a church.</p></div>${D.activities.length?cards(D.activities,"activity"):'<div class="empty"><b>Activities are coming soon</b><br>Check back for updates.</div>'}</section>`}
+function detail(k,id){const L={ministry:D.ministries,event:D.events,activity:D.activities,group:D.groups}[k]||[],i=L.find(x=>x.id==id);
+if(!i)return'<div class="det"><a class="back" href="#/">Back home</a><h1>Page not found</h1></div>';
+const f=(l,v)=>`<div><small>${l}</small><b>${e(v||"To be announced")}</b></div>`;
+const facts=k=="ministry"?f("Head",i.head)+f("Co-head",i.cohead)+f("Meets",i.meets):k=="group"?f("Leader",i.leader)+f("Meets",i.day)+f("Place",i.place):f("Date",i.date)+f("Place",i.place);
+return`<div class="det-hero" style="${bg(i.image,i.color)}"><h1>${e(i.name||i.title)}</h1></div><div class="det"><a class="back" href="#/">Back home</a>
+<p style="color:var(--muted)">${e(i.tagline||i.tag||"")}</p><div class="facts">${facts}</div><p>${e(i.description)}</p>${i.signup?`<a class="btn" href="${e(i.signup)}" target="_blank" rel="noopener">Sign up to serve</a>`:""}</div>`}
+const sr=()=>'<input class="search" placeholder="Search..." oninput="flt(this.value)">';
+window.flt=v=>document.querySelectorAll("#app .card").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(v.toLowerCase())?"":"none");
+const em=t=>`<div class="empty"><b>${t}</b><br>Check back soon.</div>`;
+const PG={
+about(){const a=D.about||{};return`<div class="det-hero" style="${bg(a.image)}"><h1>${e(a.heroTitle)}</h1></div>
+<section><div class="head"><h2>${e(a.mission)}</h2><p>${e(a.intro)}</p></div></section>
+<section class="dark"><div class="head"><h2>Who we are</h2></div><div class="grid"><div class="blk"><h3>Our beliefs</h3><p>${e(a.beliefs)}</p></div><div class="blk"><h3>Our values</h3><p>${e(a.values)}</p></div></div></section>
+<section><div class="split"><div class="pimg" style="${bg(a.pastorImage,"#333")}"></div><div><h2>${e(a.pastorName)}</h2><p>${e(a.pastorText)}</p></div></div></section>
+<section class="dark"><div class="head"><h2>What to expect</h2></div><div class="det" style="padding:0"><p>${e(a.expect)}</p></div></section>
+<section><div class="head"><h2>Ready to plan your visit?</h2><p>Make plans to join us this Sunday!</p><br><a class="btn" href="#/events">See events</a></div></section>`},
+events(){return`<div class="ph"><h1>Events</h1><p>Mark your calendar and bring someone with you.</p>${sr()}</div><section style="padding-top:20px">${cards(D.events,"event")||em("No events yet")}${D.activities.length?`<div class="head" style="margin:50px auto 24px"><h2>Activities</h2></div>${cards(D.activities,"activity")}`:""}</section>`},
+serve(){return`<div class="ph"><h1>Serve</h1><p>Use your gifts on a team that makes an eternal impact.</p>${sr()}</div><section style="padding-top:20px">${cards(D.ministries,"ministry",1)}</section>`},
+groups(){return`<div class="ph"><h1>Groups</h1><p>Find your people. Join a small group and grow in faith together.</p>${sr()}</div><section style="padding-top:20px">${cards(D.groups,"group",1)||em("No groups yet")}</section>`},
+giving(){const g=D.giving||{};return`<div class="ph"><h1>${e(g.title)}</h1><p>${e(g.intro)}</p>${g.link?`<br><a class="btn" href="${e(g.link)}" target="_blank" rel="noopener">Give now</a>`:""}</div><section style="padding-top:20px"><div class="det"><p>${e(g.details)}</p></div></section>`}};
+function route(){const a=$("#app");a.style.animation="none";a.offsetHeight;a.style.animation="";const p=location.hash.slice(2).split("/");
+if(PG[p[0]]){$("#app").innerHTML=PG[p[0]]();scrollTo(0,0)}else if(["ministry","event","activity","group"].includes(p[0])){$("#app").innerHTML=detail(p[0],p[1]);scrollTo(0,0)}
+else{$("#app").innerHTML=home();p[0]=="s"?$("#"+p[1])?.scrollIntoView():scrollTo(0,0)}reveal()}
+</script></body></html>
