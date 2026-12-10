@@ -148,7 +148,22 @@
   "details": "Add your giving instructions here (bank transfer, mobile wallet, or in person on Sunday)."
  },
  "groups": [],
- "gallery": [],
+ "gallery": [
+  {
+   "id": "nmxheqk47",
+   "title": "New item",
+   "color": "#f26a1b",
+   "description": "",
+   "image": "img/1796898182015-0.jpg"
+  },
+  {
+   "id": "nmxherwnh",
+   "title": "New item",
+   "color": "#f26a1b",
+   "description": "",
+   "image": "img/1796898185757-1.jpg"
+  }
+ ],
  "blocks": [],
  "fx": {
   "style": "Tide",
@@ -166,5 +181,11 @@
   "cC": "#c94d19",
   "fps": "60",
   "brightness": 101
- }
+ },
+ "live": {
+  "on": false
+ },
+ "sermons": [],
+ "announcements": [],
+ "series": []
 }
