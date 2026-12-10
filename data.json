@@ -123,9 +123,9 @@
   "image": "",
   "beliefs": "Add what your church believes.",
   "values": "Add the values that guide your church.",
-  "pastorName": "Meet our pastors",
+  "pastorName": "Ptr. Monico M. Bocboc Jr.",
   "pastorText": "Add a short bio of your pastors.",
-  "pastorImage": "",
+  "pastorImage": "img/1796861439704-0.jpg",
   "expect": "Describe what a first-time visitor can expect: the sermon, the worship, and the community."
  },
  "giving": {
@@ -134,5 +134,7 @@
   "link": "",
   "details": "Add your giving instructions here (bank transfer, mobile wallet, or in person on Sunday)."
  },
- "groups": []
+ "groups": [],
+ "gallery": [],
+ "blocks": []
 }
