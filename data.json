@@ -22,7 +22,8 @@
   "youtube": "",
   "fontSize": "medium",
   "spacing": "compact",
-  "logo": "img/1796861554785-1.jpg"
+  "logo": "img/1796861554785-1.jpg",
+  "anim": false
  },
  "ministries": [
   {
