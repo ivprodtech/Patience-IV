@@ -187,5 +187,30 @@
  },
  "sermons": [],
  "announcements": [],
- "series": []
+ "series": [
+  {
+   "id": "smxhesnfb",
+   "title": "The Trip",
+   "videos": [
+    {
+     "week": "Week 1",
+     "title": "sdfg",
+     "preacher": "asd",
+     "venue": "asdasdas",
+     "link": "asdasdasdasd"
+    }
+   ],
+   "description": "asdfghj"
+  },
+  {
+   "id": "smxhet9s9",
+   "title": "Stop and Wait",
+   "videos": []
+  },
+  {
+   "id": "smxhetmg1",
+   "title": "",
+   "videos": []
+  }
+ ]
 }
