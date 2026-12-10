@@ -116,6 +116,36 @@ body{overflow-x:hidden}
 .bf .sky{position:relative;height:34vw;min-height:210px;margin-top:0;overflow:hidden;background:radial-gradient(ellipse 14% 9% at 6% 50%,#fff,#fff0),radial-gradient(ellipse 10% 7% at 14% 62%,#fffd,#fff0),radial-gradient(ellipse 12% 8% at 92% 48%,#fff,#fff0),linear-gradient(#f1f1f1,#bfe9fb 35%,#4cc3f4 80%)}
 .bf .sky .big{position:absolute;left:0;right:0;bottom:20%;font-size:21vw;line-height:.75;margin:0;text-align:center;color:#fffffff0;font-weight:700;letter-spacing:-.05em;text-transform:lowercase;white-space:nowrap}
 .bf .sky svg{position:absolute;left:0;bottom:0;width:100%;height:42%;margin:0}
+
+/* smooth motion */
+html{scroll-behavior:smooth}
+header{transition:padding .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,background .5s}
+nav a{transition:color .35s ease,transform .35s cubic-bezier(.22,1,.36,1)}nav a:hover{transform:translateY(-1px)}nav a::after{transition:width .4s cubic-bezier(.22,1,.36,1)}
+.rv{transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.card,.blk,.btn{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s,background .3s,opacity .3s}
+/* people */
+.sechead{text-align:center;max-width:700px;margin:0 auto 40px}.sechead h2{font-size:clamp(1.8rem,4vw,2.4rem)}
+.people{display:flex;flex-direction:column;gap:56px;max-width:1000px;margin:auto}
+.person{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:44px;align-items:center}
+.person .pimg{width:100%;aspect-ratio:4/5;background-position:center top;opacity:1!important;transform:none!important;transition:filter .6s}
+.person .pimg:hover{filter:brightness(1.08)}
+.person h3{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15}.person b{display:block;color:var(--ac);margin-top:6px;font-size:1.05rem}.person p{color:var(--muted);white-space:pre-line;margin-top:14px}
+@media(max-width:700px){.person{grid-template-columns:1fr;gap:20px;text-align:center}.person .pimg{max-width:300px;margin:auto}}
+/* 3D sermon books: spine on shelf, cover when turned */
+.shelf{perspective:none;display:flex;align-items:flex-end;justify-content:center;gap:6px;overflow-x:auto;overflow-y:hidden;padding:50px 5% 0;min-height:340px;border-bottom:0}
+.vol{--w:56px;--h:280px;--d:200px;flex:none;display:block;position:relative;width:var(--w);height:var(--h);perspective:1000px;transition:width .8s cubic-bezier(.22,1,.36,1),opacity .5s,transform .6s cubic-bezier(.22,1,.36,1);outline-offset:6px}
+.vol .bx{position:absolute;left:0;top:0;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:translateX(0) translateZ(calc(var(--d) / -2)) rotateY(0deg);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.vol .f{position:absolute;top:0;height:100%;background:var(--c) center/100% 100% no-repeat;color:#fff;backface-visibility:hidden;overflow:hidden;display:grid;place-items:center}
+.vol .sp{left:0;width:var(--w);transform:translateZ(calc(var(--d) / 2));border-radius:3px 0 0 3px;box-shadow:inset -3px 0 6px #0003}
+.vol .cv{left:calc((var(--w) - var(--d)) / 2);width:var(--d);transform:rotateY(90deg) translateZ(calc(var(--w) / 2));border-radius:0 8px 8px 0;box-shadow:inset 6px 0 8px #0003}
+.vol .lf{left:calc((var(--w) - var(--d)) / 2);width:var(--d);transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));filter:brightness(.55)}
+.vol .bkk{left:0;width:var(--w);transform:rotateY(180deg) translateZ(calc(var(--d) / 2));filter:brightness(.55)}
+.vol .sp span{writing-mode:vertical-rl;font-weight:700;white-space:nowrap}.vol .cv span{font-weight:700;font-size:1.4rem;padding:18px;text-align:center}
+.vol:hover,.vol:focus-visible,.vol.out{width:var(--d)}
+.vol:hover .bx,.vol:focus-visible .bx,.vol.out .bx{transform:translateX(calc((var(--d) - var(--w)) / 2)) translateZ(calc(var(--w) / -2)) rotateY(-90deg)}
+.shelf.pick .vol:not(.out){opacity:.3;transform:scale(.96)}
+.shelfline{height:10px;background:#0006}
+@media(prefers-reduced-motion:reduce){.vol,.vol .bx{transition:none}}
 </style></head><body>
 <header><a class="brand" href="#/"><span class="dot"></span><span id="nm"></span></a>
 <nav><a href="#/giving">Give</a><a href="#/groups">Groups</a><a href="#/serve">Serve</a><a href="#/news">News</a><a href="#/events">Events</a><a href="#/sermons">Sermons</a><a href="#/gallery">Gallery</a><a href="#/about">About</a><a href="#/contact">Contact</a></nav></header>
@@ -139,7 +169,7 @@ $("#soc").innerHTML=[["facebook","Facebook"],["youtube","YouTube"]].filter(x=>s[
 document.body.dataset.layout=s.cardLayout||"grid";document.body.dataset.nav=s.navStyle||"bar";document.body.dataset.align=s.align||"center";document.body.dataset.hero=s.heroStyle||"full"}
 const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.12});
 addEventListener("scroll",()=>document.querySelector("header").classList.toggle("sm",scrollY>40),{passive:true});
-function reveal(){document.querySelectorAll(".card,.head,.facts,.det p,.empty,.blk,.pimg,.ph,.blkrow:not(.still)").forEach(x=>{x.classList.add("rv");io.observe(x)})}
+function reveal(){document.querySelectorAll(".card,.head,.person,.facts,.det p,.empty,.blk,.pimg,.ph,.blkrow:not(.still)").forEach(x=>{x.classList.add("rv");io.observe(x)})}
 addEventListener("message",ev=>{if(ev.data&&ev.data.preview){D=ev.data.preview;theme(D.site);fxApply();route()}});
 const FSN=["Aurora", "Corners", "Orbit", "Sweep", "Halo", "Horizon", "Silk", "Liquid", "Lava", "Nebula", "Ocean", "Curtains", "Marble", "Smoke", "Prism", "Ripple", "Tide", "Plasma", "Embers", "Veil", "Mesh", "Swirl"];
 const THC={"#b3121f": "8a1020 ff2743 5a0a14 d81f2e 0d0709", "#7c3aed": "5b21b6 a855f7 312e81 a78bfa 0c0914", "#3b5bff": "1e3a8a 38bdf8 1d4ed8 6f86ff 080c14", "#00d9b8": "0d9488 c026d3 4c1d95 4dffe0 0d0816", "#ff6b8b": "9f1239 fb7185 4c0519 ff9bb0 0e080b", "#22e05a": "065f2c 22c55e 14532d 5dff8a 08100a", "#ff9f0a": "92400e f59e0b 78350f ffbd4d 100b06", "#d4d4d8": "3f3f46 a1a1aa 27272a fafafa 0a0a0c"};
@@ -205,8 +235,7 @@ fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;const s=d.site;
 theme(s);fxApply();
 document.title=s.churchName;$("#nm").textContent=s.churchName;$("#ft").textContent=s.footer;$("#y").textContent=new Date().getFullYear();
 addEventListener("hashchange",route);route()}).catch(()=>$("#app").innerHTML='<div class="empty" style="margin:60px auto">Could not load data.json. Open this site from GitHub Pages or a local server.</div>');
-const cards=(list,k,col)=>list.length?`<div class="grid">${list.map(i=>`<a class="card" href="#/${k}/${e(i.id)}" style="${bg(i.image,col&&i.color)};color:#fff"><div><small>${e(i.tag||"")}</small><h3>${e(i.name||i.title)}</h3><small>${e(i.tagline||i.date||"")}</small></div><span class="pill">Learn more</span></a>`).join("")}</div>`:`<div class="head" style="margin-top:20px"><h2>Sermon series</h2></div><div class="empty"><b>No sermon series yet</b><br>Each series will appear here as a book on the shelf.</div>`;
-window.pickBook=(ev,a)=>{ev.preventDefault();const sh=a.parentNode;sh.classList.add("pick");a.classList.add("out");setTimeout(()=>{location.hash=a.getAttribute("href")},750)};
+const cards=(list,k,col)=>list.length?`<div class="grid">${list.map(i=>`<a class="card" href="#/${k}/${e(i.id)}" style="${bg(i.image,col&&i.color)};color:#fff"><div><small>${e(i.tag||"")}</small><h3>${e(i.name||i.title)}</h3><small>${e(i.tagline||i.date||"")}</small></div><span class="pill">Learn more</span></a>`).join("")}</div>`:"";
 const blk=b=>`<section class="sb-${e(b.bg||"plain")} dv-${e(b.divider||"none")}"><div class="blkrow ${e(b.layout||"left")} ${b.anim=="none"?"still":""}"><div><h2>${e(b.title)}</h2><p>${e(b.text)}</p>${b.btnText?`<a class="btn" href="${e(b.btnLink||"#")}">${e(b.btnText)}</a>`:""}</div>${b.image?`<div class="bi" style="${bg(b.image)}"></div>`:""}</div></section>`;
 const heroBg=s=>s.heroImage?`background-image:linear-gradient(180deg,rgba(0,0,0,${(s.overlay??20)/100}) 40%,#161616),url('${e(s.heroImage)}')`:s.heroFill=="clear"?"background:none":s.heroFill=="solid"?`background:${e(s.hg1||s.accent)}`:`background:linear-gradient(180deg,transparent 50%,#161616),linear-gradient(${+(s.hgA??160)}deg,${e(s.hg1||s.accent)},${e(s.hg2||"#2a6a9a")})`;
 const hT=s=>{const w=String(s.heroTitle||"").split(" ");return s.heroStyle=="glow"&&w.length>=3?e(w.slice(0,-2).join(" "))+"<br><em>"+e(w.slice(-2).join(" "))+"</em>":e(s.heroTitle)};
@@ -246,7 +275,11 @@ w.onpointerup=ev=>{down=null;const t=document.elementFromPoint(ev.clientX,ev.cli
 (function step(){if(!w.isConnected)return;if(down===null&&!still)pos+=.004;const R=Math.min(760,Math.max(420,w.clientWidth*.5));
 T.forEach((d,k)=>{let o=((k-pos)%n+n*1.5)%n-n/2;if(arc){const sp=Math.min(w.clientWidth/8.2,175),a=Math.abs(o);d.style.visibility=a>4.3?"hidden":"";d.style.transform=`translate3d(${o*sp}px,0,0) rotateY(${-o*11}deg) scale(${.78+a*.13})`;return}const h=o*184/R;d.style.visibility=Math.abs(h)>1.15?"hidden":"";d.style.transform=`translate3d(${R*Math.sin(h)}px,0,${R*(1-Math.cos(h))-120}px) rotateY(${-h}rad)`});requestAnimationFrame(step)})()}
 const ytid=u=>(String(u).match(/(?:youtu\.be\/|v=|\/live\/|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1];
-const shelf=()=>(D.series||[]).length?`<div class="head" style="margin-top:20px"><h2>Sermon series</h2><p>Pick a book to open the series.</p></div><div class="shelf">${D.series.map(b=>`<a class="book" onclick="pickBook(event,this)" href="#/series/${e(b.id)}" style="background-color:${e(b.color||"#2f4a6b")};${b.image?`background-image:url('${e(b.image)}')`:""}"><span>${e(b.title||"Untitled")}</span></a>`).join("")}</div>`:"";
+const vol=b=>{const cv=b.cover||b.image,sp=b.spine,t=e(b.title||"Untitled");return`<a class="vol" href="#/series/${e(b.id)}" onclick="pickBook(event,this)" aria-label="${t}" style="--c:${e(b.color||"#2f4a6b")}"><div class="bx"><div class="f sp" style="${sp?`background-image:url('${e(sp)}')`:""}">${sp?"":`<span>${t}</span>`}</div><div class="f cv" style="${cv?`background-image:url('${e(cv)}')`:""}">${cv?"":`<span>${t}</span>`}</div><div class="f lf"></div><div class="f bkk"></div></div></a>`};
+const shelf=()=>(D.series||[]).length?`<div class="head" style="margin-top:20px"><h2>Sermon series</h2><p>Pick a book to open the series.</p></div><div class="shelf">${D.series.map(vol).join("")}</div><div class="shelfline"></div>`:`<div class="head" style="margin-top:20px"><h2>Sermon series</h2></div><div class="empty"><b>No sermon series yet</b><br>Each series will appear here as a book on the shelf.</div>`;
+window.pickBook=(ev,a)=>{ev.preventDefault();const sh=a.parentNode,still=matchMedia("(prefers-reduced-motion:reduce)").matches;sh.classList.add("pick");a.classList.add("out");setTimeout(()=>{location.hash=a.getAttribute("href")},still?0:900)};
+const pastorsOf=a=>(a.pastors&&a.pastors.length)?a.pastors:((a.pastorName||a.pastorText||a.pastorImage)?[{name:a.pastorName,text:a.pastorText,image:a.pastorImage}]:[]);
+const ppl=L=>`<div class="people">${L.map((p,i)=>`<article class="person" style="transition-delay:${i*80}ms"><div class="pimg" style="${bg(p.image,"#333")}"></div><div class="pt"><h3>${e(p.name)}</h3>${p.role?`<b>${e(p.role)}</b>`:""}<p>${e(p.text)}</p></div></article>`).join("")}</div>`;
 const PG={
 series(){const b=(D.series||[]).find(x=>x.id==location.hash.split("/")[2]);if(!b)return`<div class="ph"><h1>Series not found</h1><a class="btn" href="#/sermons">Back to sermons</a></div>`;return`<div class="ph"><h1>${e(b.title)}</h1><p>${e(b.description)}</p><a class="btn" href="#/sermons">Back to sermons</a></div><section><div class="grid">${(b.videos||[]).map((v,k)=>{const id=ytid(v.link);return`<div class="blk">${id?`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${id}" allowfullscreen loading="lazy"></iframe>`:""}<small>${e(v.week||"Week "+(k+1))}</small><h3>${e(v.title)}</h3><p><b>Preacher:</b> ${e(v.preacher)}<br><b>Venue:</b> ${e(v.venue)}</p><p>${e(v.about)}</p>${!id&&web(v.link)?`<a class="btn" href="${e(v.link)}" target="_blank" rel="noopener">Watch</a>`:""}</div>`}).join("")||em("No videos yet")}</div></section>`},
 news(){return annc()||`<div class="ph"><h1>Announcements</h1><p>Nothing new right now.</p></div>`},
@@ -257,8 +290,8 @@ contact(){return`<div class="ph"><h1>Contact us</h1><p>We would love to hear fro
 about(){const a=D.about||{};return`<div class="det-hero" style="${bg(a.image)}"><h1>${e(a.heroTitle)}</h1></div>
 <section><div class="head"><h2>${e(a.mission)}</h2><p>${e(a.intro)}</p></div></section>
 <section class="dark"><div class="head"><h2>Who we are</h2></div><div class="grid"><div class="blk"><h3>Our beliefs</h3><p>${e(a.beliefs)}</p></div><div class="blk"><h3>Our values</h3><p>${e(a.values)}</p></div></div></section>
-<section><div class="head"><h2>${e(a.pastorTitle||"Our Pastors")}</h2></div><div class="split"><div class="pimg" style="${bg(a.pastorImage,"#333")}"></div><div><h2>${e(a.pastorName)}</h2><p>${e(a.pastorText)}</p></div></div></section>
-${(a.leaders||[]).length?`<section><div class="head"><h2>Our leaders</h2></div><div class="leaders">${a.leaders.map(l=>`<div class="blk"><div class="pimg" style="${bg(l.image,"#333")}"></div><h3 style="margin-top:14px">${e(l.name)}</h3><b>${e(l.role)}</b><p>${e(l.text)}</p></div>`).join("")}</div></section>`:""}
+${pastorsOf(a).length?`<section class="ppl"><div class="sechead"><h2>${e(a.pastorTitle||"Our Pastors")}</h2></div>${ppl(pastorsOf(a))}</section>`:""}
+${(a.leaders||[]).length?`<section class="ppl"><div class="sechead"><h2>Our leaders</h2></div>${ppl(a.leaders)}</section>`:""}
 <section class="dark"><div class="head"><h2>What to expect</h2></div><div class="det" style="padding:0"><p>${e(a.expect)}</p></div></section>
 <section><div class="head"><h2>Ready to plan your visit?</h2><p>Make plans to join us this Sunday!</p><br><a class="btn" href="#/events">See events</a></div></section>${(D.blocks||[]).filter(b=>b.page=="about").map(blk).join("")}`},
 events(){return`<div class="ph"><h1>Events</h1><p>Mark your calendar and bring someone with you.</p>${sr()}</div><section style="padding-top:20px">${cards(D.events,"event")||em("No events yet")}${D.activities.length?`<div class="head" style="margin:50px auto 24px"><h2>Activities</h2></div>${cards(D.activities,"activity")}`:""}</section>`},
