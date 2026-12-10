@@ -128,9 +128,9 @@
   "image": "",
   "beliefs": "Add what your church believes.",
   "values": "Add the values that guide your church.",
-  "pastorName": "Ps Monico M. Bocboc Jr.",
-  "pastorText": "Add a short bio of your pastors.",
-  "pastorImage": "img/1796862954789-0.jpg",
+  "pastorName": "",
+  "pastorText": "",
+  "pastorImage": "",
   "expect": "Describe what a first-time visitor can expect: the sermon, the worship, and the community.",
   "leaders": [
    {
@@ -138,6 +138,20 @@
     "role": "Associate Pastor",
     "text": "",
     "image": "img/1796862957510-1.jpg"
+   }
+  ],
+  "pastors": [
+   {
+    "name": "Ps Monico M. Bocboc Jr.",
+    "role": "",
+    "text": "Add a short bio of your pastors.",
+    "image": "img/1796862954789-0.jpg"
+   },
+   {
+    "name": "Ps.",
+    "role": "",
+    "text": "",
+    "image": ""
    }
   ]
  },
@@ -150,18 +164,55 @@
  "groups": [],
  "gallery": [
   {
-   "id": "nmxheqk47",
-   "title": "New item",
-   "color": "#f26a1b",
-   "description": "",
-   "image": "img/1796898182015-0.jpg"
+   "id": "njjafvc",
+   "title": "DSC_0465",
+   "image": "img/1796900477384-0.jpg"
   },
   {
-   "id": "nmxherwnh",
+   "id": "nkeb3yx",
+   "title": "DSC_0467",
+   "image": "img/1796900480955-1.jpg"
+  },
+  {
+   "id": "n8r4y0s",
+   "title": "DSC_0419",
+   "image": "img/1796900484067-2.jpg"
+  },
+  {
+   "id": "n00ko6k",
+   "title": "DSC_0380",
+   "image": "img/1796900487035-3.jpg"
+  },
+  {
+   "id": "nmn29ix",
+   "title": "DSC_0478",
+   "image": "img/1796900489772-4.jpg"
+  },
+  {
+   "id": "n93m007",
+   "title": "DSC_0366",
+   "image": "img/1796900492576-5.jpg"
+  },
+  {
+   "id": "nmxhg3x40",
    "title": "New item",
    "color": "#f26a1b",
    "description": "",
-   "image": "img/1796898185757-1.jpg"
+   "image": "img/1796900495811-6.jpg"
+  },
+  {
+   "id": "nmxhg53ba",
+   "title": "New item",
+   "color": "#f26a1b",
+   "description": "",
+   "image": "img/1796900498756-7.jpg"
+  },
+  {
+   "id": "nmxhg581b",
+   "title": "New item",
+   "color": "#f26a1b",
+   "description": "",
+   "image": "img/1796900501534-8.jpg"
   }
  ],
  "blocks": [],
