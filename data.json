@@ -242,9 +242,9 @@
  "blocks": [],
  "fx": {
   "style": "Embers",
-  "strength": 69,
+  "strength": 80,
   "scale": 250,
-  "grain": 36,
+  "grain": 60,
   "vignette": 50,
   "detail": "high",
   "flow": 58,
@@ -255,7 +255,8 @@
   "cB": "",
   "cC": "#c94d19",
   "fps": "60",
-  "brightness": 101
+  "brightness": 147,
+  "contrast": 91
  },
  "live": {
   "on": false
