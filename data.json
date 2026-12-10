@@ -151,19 +151,20 @@
  "gallery": [],
  "blocks": [],
  "fx": {
-  "style": "Lava",
-  "strength": 33,
-  "scale": 235,
-  "grain": 18,
+  "style": "Tide",
+  "strength": 69,
+  "scale": 250,
+  "grain": 36,
   "vignette": 50,
-  "detail": "low",
-  "flow": 60,
-  "shift": 52,
-  "on": false,
-  "speed": 0,
-  "cA": "",
+  "detail": "high",
+  "flow": 0,
+  "shift": 91,
+  "on": true,
+  "speed": 18,
+  "cA": "#982a1a",
   "cB": "",
-  "cC": "",
-  "fps": "30"
+  "cC": "#c94d19",
+  "fps": "60",
+  "brightness": 101
  }
 }
