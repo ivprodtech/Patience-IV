@@ -127,10 +127,18 @@
   "image": "",
   "beliefs": "Add what your church believes.",
   "values": "Add the values that guide your church.",
-  "pastorName": "Meet our pastors",
+  "pastorName": "Ps Monico M. Bocboc Jr.",
   "pastorText": "Add a short bio of your pastors.",
-  "pastorImage": "",
-  "expect": "Describe what a first-time visitor can expect: the sermon, the worship, and the community."
+  "pastorImage": "img/1796862954789-0.jpg",
+  "expect": "Describe what a first-time visitor can expect: the sermon, the worship, and the community.",
+  "leaders": [
+   {
+    "name": "Ps. Glenn Gabriel Masaquel",
+    "role": "Associate Pastor",
+    "text": "",
+    "image": "img/1796862957510-1.jpg"
+   }
+  ]
  },
  "giving": {
   "title": "Give",
@@ -140,5 +148,15 @@
  },
  "groups": [],
  "gallery": [],
- "blocks": []
+ "blocks": [],
+ "fx": {
+  "style": "Prism",
+  "strength": 33,
+  "scale": 235,
+  "grain": 18,
+  "vignette": 50,
+  "detail": "low",
+  "flow": 0,
+  "shift": 52
+ }
 }
