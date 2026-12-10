@@ -134,10 +134,34 @@
   "expect": "Describe what a first-time visitor can expect: the sermon, the worship, and the community.",
   "leaders": [
    {
-    "name": "Ps. Glenn Gabriel Masaquel",
-    "role": "Associate Pastor",
+    "name": "Love Joy Nonol-Jorden",
+    "role": "Head of Admin",
     "text": "",
-    "image": "img/1796862957510-1.jpg"
+    "image": ""
+   },
+   {
+    "name": "Japheth James",
+    "role": "Prodtech Admin",
+    "text": "",
+    "image": "img/1796900872425-0.jpg"
+   },
+   {
+    "name": "Lenzie Dion",
+    "role": "Building Admin",
+    "text": "",
+    "image": ""
+   },
+   {
+    "name": "Thirdy Cinco",
+    "role": "Culinary Admin",
+    "text": "",
+    "image": ""
+   },
+   {
+    "name": "Ryan Jorden",
+    "role": "Usher Admin",
+    "text": "",
+    "image": ""
    }
   ],
   "pastors": [
@@ -148,8 +172,8 @@
     "image": "img/1796862954789-0.jpg"
    },
    {
-    "name": "Ps.",
-    "role": "",
+    "name": "Ps. Glenn Gabriel Masaquel",
+    "role": "Associate Pastor",
     "text": "",
     "image": ""
    }
