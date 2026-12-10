@@ -4,7 +4,7 @@
   "heroTitle": "Welcome to PS23 Patience IV",
   "heroSub": "See what God can do through you.",
   "heroImage": "img/1796861552093-0.jpg",
-  "accent": "#f26a1b",
+  "accent": "#cfcfcf",
   "announceTitle": "PS23 32nd Anniversary/Thanksgiving",
   "announceText": "Join us as we give thanks for how far God has brought us.",
   "footer": "PS23 Patience IV. All rights reserved.",
@@ -22,8 +22,9 @@
   "youtube": "",
   "fontSize": "medium",
   "spacing": "compact",
-  "logo": "img/1796861554785-1.jpg",
-  "anim": false
+  "logo": "img/1796863090697-0.jpg",
+  "anim": false,
+  "heroFill": "solid"
  },
  "ministries": [
   {
@@ -150,13 +151,19 @@
  "gallery": [],
  "blocks": [],
  "fx": {
-  "style": "Prism",
+  "style": "Lava",
   "strength": 33,
   "scale": 235,
   "grain": 18,
   "vignette": 50,
   "detail": "low",
-  "flow": 0,
-  "shift": 52
+  "flow": 60,
+  "shift": 52,
+  "on": false,
+  "speed": 0,
+  "cA": "",
+  "cB": "",
+  "cC": "",
+  "fps": "30"
  }
 }
