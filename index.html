@@ -76,10 +76,52 @@ nav a{position:relative}nav a::after{content:"";position:absolute;left:0;bottom:
 .dv-tilt{clip-path:polygon(0 0,100% 0,100% calc(100% - 50px),0 100%);padding-bottom:calc(var(--sp,70px) + 50px)}
 .dv-curve{clip-path:ellipse(85% 100% at 50% 0);padding-bottom:calc(var(--sp,70px) + 50px)}
 .dv-wave{clip-path:polygon(0 0,100% 0,100% 88%,87% 94%,75% 97%,62% 93%,50% 88%,37% 85%,25% 88%,12% 94%,0 97%);padding-bottom:calc(var(--sp,70px) + 50px)}
+.leaders{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}.leaders .blk{width:260px;text-align:center}.leaders .pimg,.split .pimg{background-position:center top}.split .pimg{max-width:360px;width:100%;margin:auto}
+.livebar{display:flex;gap:10px;justify-content:center;align-items:center;background:#d3121f;color:#fff;padding:12px 5%;font-weight:700}.livebar i{width:10px;height:10px;border-radius:50%;background:#fff;animation:bl 1s infinite alternate}@keyframes bl{to{opacity:.2}}
+.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-bottom:12px}
+@keyframes goR{from{opacity:0;transform:translateX(70px) scale(.98)}}@keyframes goL{from{opacity:0;transform:translateX(-70px) scale(.98)}}
+body{overflow-x:hidden}
+@media(prefers-reduced-motion:reduce){main{animation:none!important}}
+.wall{position:relative;height:min(62vh,520px);perspective:800px;overflow:hidden;touch-action:pan-y;cursor:grab}
+.wall div{position:absolute;left:50%;top:50%;width:170px;height:240px;margin:-120px 0 0 -85px;border-radius:14px;background:#222 center/cover;backface-visibility:hidden}
+.shelf{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding:30px 5% 0;border-bottom:10px solid #0006;min-height:310px}
+.book{flex:none;width:52px;height:250px;border-radius:4px 4px 0 0;color:#fff;background:center/cover;position:relative;overflow:hidden;transition:width .5s cubic-bezier(.22,1,.36,1),height .5s;margin:0 auto}
+.book span{position:absolute;inset:12px 0;writing-mode:vertical-rl;margin:auto;font-weight:700;text-align:center;white-space:nowrap}
+.book:nth-child(3n){height:270px}.book:nth-child(3n+2){height:228px}
+.book:hover,.book:focus{width:200px;height:280px}.book:hover span,.book:focus span{writing-mode:horizontal-tb;white-space:normal;top:auto;padding:10px;background:#0009}
+.hglow .hero{background-image:radial-gradient(120% 75% at 50% -5%,transparent 55%,var(--ac) 78%,#fff9 90%,transparent 100%),linear-gradient(#05070f,#0b1228)!important;text-align:center}
+.bf{background:linear-gradient(#f1f1f1 35%,#5ccff2 70%,#bfeaff);color:#222;position:relative;overflow:hidden}
+.bf nav.c{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;padding:50px 5% 20px}.bf nav.c a{display:block;color:#555;margin-top:8px;padding:0}
+.bf .big{font-weight:800;font-size:17vw;line-height:.8;text-align:center;color:#fff;white-space:nowrap;margin-top:20px}.bf svg{display:block;width:100%;height:20vw;margin-top:-7vw;position:relative}
+
+/* glow hero (template) */
+.hglow .hero{display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
+.hglow .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff9,#0000),radial-gradient(1px 1px at 28% 60%,#fff8,#0000),radial-gradient(1.5px 1.5px at 44% 14%,#fff9,#0000),radial-gradient(1px 1px at 63% 36%,#fff8,#0000),radial-gradient(1.5px 1.5px at 81% 18%,#fff9,#0000),radial-gradient(1px 1px at 90% 55%,#fff7,#0000),radial-gradient(1px 1px at 7% 78%,#fff7,#0000),radial-gradient(1.5px 1.5px at 55% 74%,#fff7,#0000)}
+.hglow .hero h1 em{font-weight:400}
+.badge{display:inline-flex;gap:10px;align-items:center;background:#ffffff1f;border:1px solid #fff3;backdrop-filter:blur(8px);border-radius:99px;padding:5px 16px 5px 6px;font-size:.85rem;margin-bottom:22px;position:relative}.badge b{background:#fff;color:var(--ac);border-radius:99px;padding:2px 10px;font-size:.72rem}
+.hglow .hero-bar{position:relative;justify-content:center;text-align:center;background:#ffffff26;backdrop-filter:blur(16px);border:1px solid #fff4;border-radius:28px;max-width:660px;width:88%;margin:28px auto 0;padding:16px 22px}
+.hglow .hero-bar h2{font-size:1.1rem}
+/* gallery arc */
+.wall.arc{perspective:1100px;height:min(56vh,430px)}.wall.arc div{width:150px;height:210px;margin:-105px 0 0 -75px;border-radius:22px;box-shadow:0 14px 30px #0005}
+.eb{display:block;color:var(--ac);font-weight:700;margin-bottom:8px}
+/* sermon books */
+.shelf{perspective:1100px;align-items:flex-end;justify-content:center;gap:5px;min-height:340px;padding-top:50px}
+.book{transform:rotateY(-16deg);transform-origin:left center;box-shadow:inset -5px 0 9px #0004,inset 2px 0 3px #fff3;transition:width .6s cubic-bezier(.22,1,.36,1),height .6s,transform .6s cubic-bezier(.22,1,.36,1),opacity .4s;margin:0}
+.book:hover,.book:focus,.book.out{transform:translateY(-16px) rotateY(0);z-index:3}
+.book.out{width:240px;height:310px;box-shadow:0 26px 40px #0008}.book.out span{writing-mode:horizontal-tb;white-space:normal;top:auto;padding:12px;background:#0009;font-size:1.1rem}
+.shelf.pick .book:not(.out){opacity:.3;transform:scale(.94) rotateY(-16deg)}
+/* big footer */
+.bf{background:#f1f1f1;color:#222}.bf .bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:36px;padding:50px 5% 10px}.bf .bl{max-width:300px}.bf .bl p{color:#555;margin:8px 0 14px}.bf .bs{display:flex;gap:14px}.bf .bs a{color:#222;font-weight:700;font-size:.9rem}
+.bf nav.c{padding:0;gap:56px}.bf nav.c b{display:block}.bf nav.c a{color:#666;margin-top:10px}.bf .bc{padding:30px 5% 14px;color:#444;text-align:left;margin-left:max(5%,0px)}
+.bf .sky{position:relative;height:34vw;min-height:210px;margin-top:0;overflow:hidden;background:radial-gradient(ellipse 14% 9% at 6% 50%,#fff,#fff0),radial-gradient(ellipse 10% 7% at 14% 62%,#fffd,#fff0),radial-gradient(ellipse 12% 8% at 92% 48%,#fff,#fff0),linear-gradient(#f1f1f1,#bfe9fb 35%,#4cc3f4 80%)}
+.bf .sky .big{position:absolute;left:0;right:0;bottom:20%;font-size:21vw;line-height:.75;margin:0;text-align:center;color:#fffffff0;font-weight:700;letter-spacing:-.05em;text-transform:lowercase;white-space:nowrap}
+.bf .sky svg{position:absolute;left:0;bottom:0;width:100%;height:42%;margin:0}
 </style></head><body>
 <header><a class="brand" href="#/"><span class="dot"></span><span id="nm"></span></a>
-<nav><a href="#/giving">Give</a><a href="#/groups">Groups</a><a href="#/serve">Serve</a><a href="#/events">Events</a><a href="#/gallery">Gallery</a><a href="#/about">About</a><a href="#/contact">Contact</a></nav></header>
+<nav><a href="#/giving">Give</a><a href="#/groups">Groups</a><a href="#/serve">Serve</a><a href="#/news">News</a><a href="#/events">Events</a><a href="#/sermons">Sermons</a><a href="#/gallery">Gallery</a><a href="#/about">About</a><a href="#/contact">Contact</a></nav></header>
+<div id="live"></div>
 <main id="app"></main>
+<div id="bigfoot"></div>
 <footer>© <span id="y"></span> <span id="ft"></span><div id="soc" style="margin-top:8px"></div></footer>
 <script>
 const $=s=>document.querySelector(s),e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -99,19 +141,47 @@ const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target
 addEventListener("scroll",()=>document.querySelector("header").classList.toggle("sm",scrollY>40),{passive:true});
 function reveal(){document.querySelectorAll(".card,.head,.facts,.det p,.empty,.blk,.pimg,.ph,.blkrow:not(.still)").forEach(x=>{x.classList.add("rv");io.observe(x)})}
 addEventListener("message",ev=>{if(ev.data&&ev.data.preview){D=ev.data.preview;theme(D.site);fxApply();route()}});
-const FSN=["Aurora","Corners","Orbit","Sweep","Halo","Horizon","Silk","Liquid","Lava","Nebula","Ocean","Curtains","Marble","Smoke","Prism","Ripple","Tide","Plasma","Embers","Veil","Mesh","Swirl"],
-FP=[[1.5,1.2,0,0],[2.5,.7,0,0],[1,.9,0,.15],[2,.5,0,0],[.8,.6,0,.25],[.5,.4,0,0],[3,1.4,.8,0],[2.5,1,.4,0],[3.5,.8,0,0],[4,2,0,0],[2.2,1.3,.2,.1],[1.5,3,.7,0],[3,2.5,1,0],[3.5,1.8,0,0],[2,1.1,.9,.1],[1,1,0,.5],[1.5,.8,.3,.3],[3,1.5,0,.2],[2.5,3,.2,0],[2,1.2,1,0],[1.2,2,.5,0],[2,1,.2,.6]];
-const VS="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}",FSH=`precision mediump float;uniform vec2 R;uniform float T,S;uniform vec3 A,B,C,L;uniform vec4 P,K;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
-float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.02+7.;a*=.5;}return s;}
-void main(){vec2 uv=gl_FragCoord.xy/R.y;uv.y+=S;vec2 p=uv*P.y*K.y;float t=T;
-vec2 q=vec2(fbm(p+t*.1),fbm(p+vec2(5.2,1.3)-t*.12));
-vec2 r=vec2(fbm(p+P.x*q+vec2(1.7,9.2)+t*.15),fbm(p+P.x*q+vec2(8.3,2.8)-t*.1));
-float f=fbm(p+P.x*r);f=mix(f,1.-abs(2.*f-1.),P.z);f+=P.w*sin(length(uv-vec2(.9,.5))*8.-t*2.);
-vec3 c=mix(B,A,smoothstep(.15,.85,f));c=mix(c,C,smoothstep(.5,1.,length(r)*f*1.5));
-c=(c-.5)*K.z+.5;c*=K.w;vec2 v=gl_FragCoord.xy/R-.5;c*=1.-L.x*dot(v,v)*1.6;c+=(h(gl_FragCoord.xy+t)-.5)*L.y;c=clamp(c,0.,1.);
-gl_FragColor=vec4(c*K.x,K.x);}`;
+const FSN=["Aurora", "Corners", "Orbit", "Sweep", "Halo", "Horizon", "Silk", "Liquid", "Lava", "Nebula", "Ocean", "Curtains", "Marble", "Smoke", "Prism", "Ripple", "Tide", "Plasma", "Embers", "Veil", "Mesh", "Swirl"];
+const THC={"#b3121f": "8a1020 ff2743 5a0a14 d81f2e 0d0709", "#7c3aed": "5b21b6 a855f7 312e81 a78bfa 0c0914", "#3b5bff": "1e3a8a 38bdf8 1d4ed8 6f86ff 080c14", "#00d9b8": "0d9488 c026d3 4c1d95 4dffe0 0d0816", "#ff6b8b": "9f1239 fb7185 4c0519 ff9bb0 0e080b", "#22e05a": "065f2c 22c55e 14532d 5dff8a 08100a", "#ff9f0a": "92400e f59e0b 78350f ffbd4d 100b06", "#d4d4d8": "3f3f46 a1a1aa 27272a fafafa 0a0a0c"};
+function pal(f,ac,bg){const x=h=>{h=h.replace("#","");if(h.length==3)h=h.replace(/./g,"$&$&");return[0,2,4].map(n=>parseInt(h.substr(n,2),16)/255)},m=(c,k)=>c.map(v=>Math.min(1,v*k)),t=!f.cA&&!f.cC&&THC[ac];
+if(t){const c=t.split(" ").map(x);if(f.cB)c[4]=x(f.cB);return c}const A=x(f.cA||ac);return[m(A,.65),A,m(A,.4),x(f.cC||f.cA||ac).map(v=>v+(1-v)*.3),f.cB?x(f.cB):x(bg)]}
+const VS="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}",FSH=`precision highp float;uniform vec2 R;uniform float T,S,M;uniform vec3 C0,C1,C2,HI,BS,L;uniform vec4 P,K;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.03+vec2(17.3,9.1);a*=.5;}return s;}
+vec2 warp(vec2 p,float t){for(int i=0;i<5;i++){float f=float(i);p+=vec2(sin(p.y*(1.6+.3*f)+t*.7+f*1.9),cos(p.x*(1.4+.35*f)-t*.55+f*2.7))*(.9/(1.+.45*f))*P.x;}return p;}
+vec3 blob(vec3 col,vec3 bc,vec2 px,float x,float y,float s,float a,float al,float ax,float ay,float wx,float wy,float ph,float sb,float d){
+float m=max(R.x,R.y),k=P.x;vec2 c=vec2((x+ax*k*sin(wx*T+ph))*R.x-S*.1*R.x*d,(y+ay*k*cos(wy*T+ph))*R.y);
+vec2 r=vec2(s*m*.5,s*m*.5*a)*(1.+sb*k*sin(.9*T+ph))*K.y;float q=length((px-c)/r);
+float pr=q<.45?mix(1.,.45,q/.45):(q<1.?mix(.45,0.,(q-.45)/.55):0.);return mix(col,bc,al*pr);}
+void main(){vec2 v=gl_FragCoord.xy/R,px=vec2(v.x,1.-v.y)*R;vec3 bs=BS*(1.+.5*(1.-v.y)),col=bs;float k=P.x,t=T*.5;
+vec2 p=vec2((v.x-.5)*R.x/R.y,v.y-.5)*1.6/K.y-vec2(S*.5,0.);
+if(M<5.5){
+if(M<0.5){col=blob(col,C0,px,.15,0.,1.3,1.,.6,.14,.12,.9,.7,0.,.06,1.);col=blob(col,C1,px,.92,.12,1.,1.,.3,.12,.18,.6,.8,2.1,.08,.6);col=blob(col,C2,px,.55,1.05,1.2,1.,.42,.2,.1,.5,.9,4.2,.05,1.4);}
+else if(M<1.5){col=blob(col,C0,px,0.,0.,1.6,1.,.62,.05,.05,.8,.8,0.,.14,1.);col=blob(col,C1,px,1.,1.,1.5,1.,.36,.05,.05,.7,.7,2.4,.16,.7);col=blob(col,C2,px,.5,.5,.8,1.,.2,.25,.2,.5,.6,1.,.1,1.5);}
+else if(M<2.5){col=blob(col,C0,px,.5,.45,1.,1.,.55,.28,.26,.7,.7,0.,0.,1.);col=blob(col,C1,px,.5,.45,.9,1.,.34,.28,.26,.7,.7,2.09,0.,.7);col=blob(col,C2,px,.5,.45,1.1,1.,.42,.28,.26,-.55,-.55,4.19,0.,1.4);}
+else if(M<3.5){col=blob(col,C0,px,.1,.2,1.7,.45,.55,.5,.05,.5,.9,0.,.04,1.);col=blob(col,C1,px,.9,.62,1.7,.45,.32,.5,.06,.45,.8,3.1,.04,.7);col=blob(col,C2,px,.5,.98,1.5,.4,.4,.4,.05,.4,.7,1.6,.04,1.4);}
+else if(M<4.5){col=blob(col,C2,px,.5,.5,1.9,.8,.4,.04,.04,.4,.4,0.,.1,.4);col=blob(col,C0,px,.5,.48,1.1,.9,.6,.06,.05,.5,.6,1.2,.16,1.);col=blob(col,C1,px,.5,.5,.55,1.,.34,.1,.08,.7,.8,2.6,.2,1.4);}
+else if(M<5.5){col=blob(col,C0,px,.3,1.02,1.9,.42,.62,.22,.04,.45,.7,0.,.06,1.);col=blob(col,C1,px,.75,1.05,1.5,.4,.4,.2,.05,.55,.8,2.2,.08,.6);col=blob(col,C2,px,.5,.05,1.6,.4,.3,.3,.05,.4,.6,4.,.05,1.4);}
+}else{
+if(M<6.5){vec2 q=warp(p*1.25,t);float f=q.x*.85+q.y*.55,fo=smoothstep(-.2,.9,sin(q.y*1.3-q.x*.5+t*.2));col=bs+C2*.35*fo+C0*pow(.5+.5*sin(f*1.7+1.7),5.)*.45*fo+C1*pow(.5+.5*sin(f*3.),9.)*.8*fo+HI*pow(.5+.5*sin(f*5.3+3.1),24.)*.7;}
+else if(M<7.5){vec2 q=warp(p,t*.8);float f=.5+.5*sin(q.x*1.5+q.y),g=.5+.5*sin(q.y*1.7-q.x*.9+1.9),h=.5+.5*sin(q.x*.8+q.y*2.1+4.);vec3 m=mix(mix(mix(C0,C1,f),C2,g*.7),HI,h*h*.35);float cr=1.-abs(sin(q.x*2.1+q.y*1.5));col=bs+m*.62+HI*(pow(cr,5.)*.28+pow(cr,16.)*.35);}
+else if(M<8.5){vec2 q=warp(p*.7,t*.6);float n=.5+.5*sin(q.x*1.3+sin(q.y*1.1+q.x*.3)),bd=.5+.5*sin(n*11.+q.y*.5);col=bs+C2*.55*(.35+.65*n)+C1*.85*pow(bd,4.)+C0*.22*smoothstep(.5,1.,n);}
+else if(M<9.5){vec2 q=p*.9;float a=fbm(q+vec2(t*.15,-t*.1)),b=fbm(q*1.7+a*2.*k+vec2(-t*.12,t*.08)),c=fbm(q*3.+b*1.5*k+t*.05);col=bs+C2*.55*a+C0*.8*smoothstep(.35,.85,b)+C1*.7*pow(c,3.)*1.6+HI*.4*pow(b*c,2.)*2.;}
+else if(M<10.5){vec3 ac=bs;for(int i=0;i<4;i++){float f=float(i),w=p.y*1.5+k*(.38*sin(p.x*(1.2+.45*f)+t*(.55+.22*f)+f*2.1)+.14*sin(p.x*3.3-t*.8+f*1.3)),b=.5+.5*sin(w*(2.4+.5*f)+f*1.7);ac=mix(ac,mix(C0,C1,f/3.),.42*smoothstep(.2,1.,b)*(.55+.15*f));ac+=HI*pow(b,14.)*.12;}col=ac+C2*.12;}
+else if(M<11.5){vec3 ac=bs+C2*.16;for(int i=0;i<3;i++){float f=float(i),x=p.x+k*(.45*sin(p.y*(1.1+.3*f)+t*(.4+.15*f)+f*2.3)+.2*sin(p.y*2.7-t*.6+f)),xx=(x-(f-1.)*1.1)*(1.5+.4*f),fa=smoothstep(-1.2,.9,p.y)*(.6+.4*sin(p.y*2.+t*.5+f*2.));vec3 c=f<.5?C1:(f<1.5?C0*1.5:HI);ac+=c*exp(-xx*xx)*(.28+.4*fa);}col=ac;}
+else if(M<12.5){vec2 q=p*.8,w=vec2(fbm(q+t*.1),fbm(q+5.2-t*.08));float n=fbm(q+k*2.4*w),ve=pow(1.-abs(2.*n-1.),6.);col=bs+C2*.5*n+C0*.7*smoothstep(.3,.8,n)+C1*.6*ve+HI*.4*pow(ve,3.);}
+else if(M<13.5){vec2 q=p*.7;float a=fbm(q+vec2(t*.1,t*.06)),b=fbm(q*1.3+k*vec2(a*1.8,-a*1.2)+t*.05);col=bs+C2*.8*b+C0*.6*smoothstep(.3,.9,a*b*2.)+C1*.4*pow(b,3.)*2.;}
+else if(M<14.5){vec2 q=warp(p*.8,t*.5);float f=q.x*.9+q.y*.6,h=fract(f*.45+t*.05)*3.;vec3 m=h<1.?mix(C0,C1,smoothstep(0.,1.,h)):(h<2.?mix(C1,C2,smoothstep(0.,1.,h-1.)):mix(C2,C0,smoothstep(0.,1.,h-2.)));col=bs+m*.62+HI*pow(.5+.5*sin(f*6.),12.)*.35;}
+else if(M<15.5){vec3 ac=bs+C2*.25;for(int i=0;i<3;i++){float f=float(i);vec2 c=vec2((f-1.)+k*.9*sin(t*.23+f*2.1),(f-1.)*.3+k*.5*cos(t*.19+f*1.7));float d=length(p-c),r=pow(.5+.5*sin(d*(5.+f)-t*(1.2+.3*f)),3.);ac+=mix(C0,C1,f/2.)*r*exp(-d*.7)*.75+HI*pow(r,6.)*exp(-d*.9)*.15;}col=ac;}
+else if(M<16.5){float w=p.y*.8+k*(.5*sin(p.x*.9+t*.4)+.3*sin(p.x*1.7-t*.55+1.3)+.15*sin(p.x*3.1+t*.8)),g=smoothstep(-1.,1.,sin(w*1.6)),h=smoothstep(-1.,1.,sin(w*1.1+2.));col=bs+mix(C0,C1,g)*.6*h+C2*.4*(1.-h)+HI*.22*pow(g*h,3.);}
+else if(M<17.5){vec2 q=p*1.3;float a=sin(q.x*1.7+t*.9),b=sin(q.y*1.9-t*.7+a*k),c=sin((q.x+q.y)*1.2+t*.5+b*k*1.5),d=sin(length(q-vec2(sin(t*.3),cos(t*.35))*k*.8)*2.4-t*.6),s=(a+b+c+d)*.125+.5;vec3 m=s<.5?mix(C2,C0,s*2.):mix(C0,C1,(s-.5)*2.);col=bs+m*.7+HI*pow(s,6.)*.4;}
+else if(M<18.5){vec2 q=vec2(p.x*1.2+k*.3*sin(p.y*1.5+t),p.y*.6-t*.35);float n=fbm(vec2(q.x*2.2,q.y*.9)),m=fbm(vec2(q.x*4.,q.y*1.6)+n*2.),h=smoothstep(.6,-.9,p.y);col=bs+C2*.3*h+C0*.7*smoothstep(.3,.8,n)*(.45+.55*h)+C1*.85*pow(m,3.)*2.*h+HI*.25*pow(m,6.)*4.*h;}
+else if(M<19.5){vec3 ac=bs+C2*.15;for(int i=0;i<3;i++){float f=float(i),x=p.x*1.2*(1.+.35*f)+k*(.6*sin(p.y*.9+t*(.35+.1*f)+f*2.)+.25*sin(p.y*2.3-t*.5+f)),fo=pow(.5+.5*sin(x*(2.2+f)+f*1.9),2.);ac=mix(ac,mix(C0,C1,f/2.),.4*fo*(.6+.4*smoothstep(-.6,.9,p.y)));ac+=HI*pow(fo,10.)*.14;}col=ac;}
+else if(M<20.5){vec3 nu=vec3(0.);float de=0.;for(int i=0;i<5;i++){float f=float(i);vec2 c=vec2(sin(f*2.4+1.)*1.3+k*.45*sin(t*(.35+.11*f)+f*1.7),cos(f*1.9+.5)*.7+k*.35*cos(t*(.3+.09*f)+f*2.3));vec3 pc=f<.5?C0:(f<1.5?C1:(f<2.5?C2:(f<3.5?mix(C0,HI,.25):HI*.7)));float w=1./(pow(length(p-c),2.4)+.05);nu+=pc*w;de+=w;}col=bs+nu/de*.6;}
+else if(M<21.5){float r=length(p),g=atan(p.y,p.x)+r*(1.2+.6*k*sin(t*.2))-t*.25,m=.5+.5*sin(g*3.);col=bs+C2*.4*exp(-r*.5)+C0*.7*m*exp(-r*.35)+C1*.55*pow(m,6.)*exp(-r*.6)+HI*.28*exp(-r*r*1.2);}
+}
+col=pow(max(col,vec3(0.)),vec3(K.z))*K.w;col=mix(bs,col,K.x);col*=1.-L.x*.44*length(v-.5);col+=(hash(gl_FragCoord.xy)-.5)*(L.y*.28+.008);gl_FragColor=vec4(clamp(col,0.,1.),1.);}`;
 let gl,U,F0,fxT=0,fxL=0,fxY=-1,fxR,FX;
 const rgb=x=>{x=(x||"#000000").replace("#","");if(x.length==3)x=x.replace(/./g,"$&$&");return[0,2,4].map(i=>parseInt(x.substr(i,2),16)/255)};
 const hue=(c,d)=>{const a=d*Math.PI/180,k=Math.cos(a),s=Math.sin(a),[r,g,b]=c;return[r*(.213+k*.787-s*.213)+g*(.715-k*.715-s*.715)+b*(.072-k*.072+s*.928),r*(.213-k*.213+s*.143)+g*(.715+k*.285+s*.14)+b*(.072-k*.072-s*.283),r*(.213-k*.213-s*.787)+g*(.715-k*.715+s*.715)+b*(.072+k*.928+s*.072)].map(x=>Math.max(0,Math.min(1,x)))};
@@ -121,25 +191,28 @@ if(FX.on===false){if(cv)cv.style.display="none";return}
 if(!cv){cv=document.createElement("canvas");cv.id="fx";document.body.prepend(cv);gl=cv.getContext("webgl",{premultipliedAlpha:true});if(!gl)return;
 const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o},pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FSH));gl.linkProgram(pr);gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,0,0,0);
-U={};["R","T","S","A","B","C","L","P","K"].forEach(n=>U[n]=gl.getUniformLocation(pr,n));addEventListener("resize",()=>fxSize())}
+U={};["R","T","S","M","C0","C1","C2","HI","BS","L","P","K"].forEach(n=>U[n]=gl.getUniformLocation(pr,n));addEventListener("resize",()=>fxSize())}
 if(!gl)return;cv.style.display="block";
 const bgc=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(),ac=s.accent||"#f26a1b";
-F0={A:hue(rgb(FX.cA||ac),FX.hue),B:FX.cB?hue(rgb(FX.cB),FX.hue):rgb(bgc),C:hue(rgb(FX.cC||FX.cA||ac),FX.hue)};fxSize();fxY=-1;fxL=0;fxR=requestAnimationFrame(fxLoop)}
+F0=pal(FX,ac,bgc||"#0a0a0a").map(c=>hue(c,FX.hue));fxSize();fxY=-1;fxL=0;fxR=requestAnimationFrame(fxLoop)}
 function fxSize(){const cv=document.getElementById("fx");if(!cv||!FX)return;const k={low:.35,medium:.5,high:.8}[FX.detail]||.5;cv.width=innerWidth*k;cv.height=innerHeight*k;gl.viewport(0,0,cv.width,cv.height);fxY=-1}
 function fxLoop(now){fxR=requestAnimationFrame(fxLoop);if(now-fxL<1000/(+FX.fps||60))return;const dt=Math.min((now-fxL)/1000,.1);fxL=now;
-const sp=matchMedia("(prefers-reduced-motion:reduce)").matches?0:FX.speed;if(!sp&&scrollY==fxY)return;fxY=scrollY;fxT+=dt*sp/100*2.5;
-const p=FP[Math.max(0,FSN.indexOf(FX.style))]||FP[6];gl.uniform2f(U.R,gl.canvas.width,gl.canvas.height);gl.uniform1f(U.T,fxT);gl.uniform1f(U.S,scrollY*FX.shift/100*.0006);
-gl.uniform3fv(U.A,F0.A);gl.uniform3fv(U.B,F0.B);gl.uniform3fv(U.C,F0.C);gl.uniform3f(U.L,FX.vignette/100,FX.grain/400,0);gl.uniform4f(U.P,p[0]*FX.flow/60,p[1],p[2],p[3]);gl.uniform4f(U.K,FX.strength/100,FX.scale/100,FX.contrast/100,FX.brightness/100);gl.drawArrays(gl.TRIANGLES,0,3)}
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches,sp=still?0:FX.speed,moving=!still&&(Math.abs(pgPos-pgTo)>.002||Math.abs(pgVel)>.002);if(still)pgPos=pgTo;else if(moving){const d=Math.min(dt,.05);pgVel+=(-60*(pgPos-pgTo)-11*pgVel)*d;pgPos+=pgVel*d}if(!sp&&!moving&&scrollY==fxY)return;fxY=scrollY;fxT+=dt*sp/100*2.5;
+const m=FSN.indexOf(FX.style);gl.uniform1f(U.M,m<0?6:m);gl.uniform2f(U.R,gl.canvas.width,gl.canvas.height);gl.uniform1f(U.T,fxT);gl.uniform1f(U.S,pgPos+scrollY*FX.shift/100*.0006);
+["C0","C1","C2","HI","BS"].forEach((n,j)=>gl.uniform3fv(U[n],F0[j]));gl.uniform3f(U.L,FX.vignette/100,FX.grain/400,0);gl.uniform4f(U.P,FX.flow/60,0,0,0);gl.uniform4f(U.K,FX.strength/100,FX.scale/100,FX.contrast/100,FX.brightness/100);gl.drawArrays(gl.TRIANGLES,0,3)}
 let D;const bg=(u,c)=>u?`background-image:linear-gradient(#0003,#000a),url('${e(u)}')`:`background:${c||"var(--ac)"}`;
 fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{D=d;const s=d.site;
 theme(s);fxApply();
 document.title=s.churchName;$("#nm").textContent=s.churchName;$("#ft").textContent=s.footer;$("#y").textContent=new Date().getFullYear();
 addEventListener("hashchange",route);route()}).catch(()=>$("#app").innerHTML='<div class="empty" style="margin:60px auto">Could not load data.json. Open this site from GitHub Pages or a local server.</div>');
-const cards=(list,k,col)=>list.length?`<div class="grid">${list.map(i=>`<a class="card" href="#/${k}/${e(i.id)}" style="${bg(i.image,col&&i.color)};color:#fff"><div><small>${e(i.tag||"")}</small><h3>${e(i.name||i.title)}</h3><small>${e(i.tagline||i.date||"")}</small></div><span class="pill">Learn more</span></a>`).join("")}</div>`:"";
+const cards=(list,k,col)=>list.length?`<div class="grid">${list.map(i=>`<a class="card" href="#/${k}/${e(i.id)}" style="${bg(i.image,col&&i.color)};color:#fff"><div><small>${e(i.tag||"")}</small><h3>${e(i.name||i.title)}</h3><small>${e(i.tagline||i.date||"")}</small></div><span class="pill">Learn more</span></a>`).join("")}</div>`:`<div class="head" style="margin-top:20px"><h2>Sermon series</h2></div><div class="empty"><b>No sermon series yet</b><br>Each series will appear here as a book on the shelf.</div>`;
+window.pickBook=(ev,a)=>{ev.preventDefault();const sh=a.parentNode;sh.classList.add("pick");a.classList.add("out");setTimeout(()=>{location.hash=a.getAttribute("href")},750)};
 const blk=b=>`<section class="sb-${e(b.bg||"plain")} dv-${e(b.divider||"none")}"><div class="blkrow ${e(b.layout||"left")} ${b.anim=="none"?"still":""}"><div><h2>${e(b.title)}</h2><p>${e(b.text)}</p>${b.btnText?`<a class="btn" href="${e(b.btnLink||"#")}">${e(b.btnText)}</a>`:""}</div>${b.image?`<div class="bi" style="${bg(b.image)}"></div>`:""}</div></section>`;
 const heroBg=s=>s.heroImage?`background-image:linear-gradient(180deg,rgba(0,0,0,${(s.overlay??20)/100}) 40%,#161616),url('${e(s.heroImage)}')`:s.heroFill=="clear"?"background:none":s.heroFill=="solid"?`background:${e(s.hg1||s.accent)}`:`background:linear-gradient(180deg,transparent 50%,#161616),linear-gradient(${+(s.hgA??160)}deg,${e(s.hg1||s.accent)},${e(s.hg2||"#2a6a9a")})`;
+const hT=s=>{const w=String(s.heroTitle||"").split(" ");return s.heroStyle=="glow"&&w.length>=3?e(w.slice(0,-2).join(" "))+"<br><em>"+e(w.slice(-2).join(" "))+"</em>":e(s.heroTitle)};
 function home(){const s=D.site,ov=(s.overlay??20)/100,X={
-hero:()=>`${s.showBanner===false?"":`<div class="alert"><b>${e(s.announceTitle)}</b>${e(s.announceText)}</div>`}<div class="hero" style="${heroBg(s)}"><h1>${e(s.heroTitle)}</h1><div class="hero-bar"><div><h2>${e(s.churchName)}</h2><p>${e(s.heroSub)}</p></div><div><a class="btn" href="#/serve">Get connected</a><a class="btn alt" href="#/events">Learn more</a></div></div></div>`,
+hero:()=>`${s.showBanner===false?"":`<div class="alert"><b>${e(s.announceTitle)}</b>${e(s.announceText)}</div>`}<div class="hero" style="${heroBg(s)}">${s.heroStyle=="glow"&&s.announceTitle?`<span class="badge"><b>NEW</b>${e(s.announceTitle)}</span>`:""}<h1>${hT(s)}</h1><div class="hero-bar"><div><h2>${e(s.churchName)}</h2><p>${e(s.heroSub)}</p></div><div><a class="btn" href="#/serve">Get connected</a><a class="btn alt" href="#/events">Learn more</a></div></div></div>`,
+announcements:()=>annc(),
 ministries:()=>`<section id="ministries"><div class="head"><h2>Our ministries</h2><p>Find a place to grow in faith and serve others.</p></div>${cards(D.ministries,"ministry",1)}</section>`,
 events:()=>`<section class="dark" id="events"><div class="head"><h2>Upcoming events</h2><p>Mark your calendar and bring someone with you.</p></div>${cards(D.events,"event")}</section>`,
 activities:()=>`<section id="activities"><div class="head"><h2>Activities</h2><p>What we are doing together as a church.</p></div>${D.activities.length?cards(D.activities,"activity"):'<div class="empty"><b>Activities are coming soon</b><br>Check back for updates.</div>'}</section>`,
@@ -161,21 +234,42 @@ window.lb=i=>{const g=D.gallery,o=document.createElement("div");o.className="lbx
 o.onclick=ev=>{const c=ev.target.classList;if(c.contains("l"))i=(i-1+g.length)%g.length;else if(c.contains("r"))i=(i+1)%g.length;else return o.remove();w()};w();document.body.appendChild(o)};
 window.sendMail=()=>{const s=D.site;if(!s.email)return alert("The church email has not been set yet.");location.href=`mailto:${s.email}?subject=${encodeURIComponent("Message from "+$("#cn").value)}&body=${encodeURIComponent($("#cm").value)}`};
 setInterval(()=>document.querySelectorAll(".cd").forEach(c=>{const t=new Date(c.dataset.t)-Date.now();c.innerHTML=t>0?[["Days",1,1e9],["Hours",36e5,24],["Min",6e4,60],["Sec",1e3,60]].map(([l,m,md],j)=>`<div><b>${j?Math.floor(t/m)%md:Math.floor(t/864e5)}</b><small>${l}</small></div>`).join(""):"<div>Happening now or finished</div>"}),1000);
+const web=u=>/^https?:\/\//i.test(u||"");
+function liveBar(){const l=D.live||{};$("#live").innerHTML=l.on?`<a class="livebar" href="#/live"><i></i>${e(l.status||"We're going live!")} Tap for details</a>`:""}
+setInterval(()=>{if(D&&window.parent==window)fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{if(JSON.stringify(d.live)!=JSON.stringify(D.live)){D.live=d.live;liveBar();if(location.hash=="#/live")route()}}).catch(()=>{})},60000);
+const annc=()=>(D.announcements||[]).length?`<section id="announcements"><div class="head"><h2>Announcements</h2></div><div class="leaders">${D.announcements.map(n=>`<div class="blk" style="width:320px">${n.image?`<img src="${e(n.image)}" alt="" style="width:100%;border-radius:12px;margin-bottom:12px">`:""}<h3>${e(n.title)}</h3><small>${e(n.date)}</small><p>${e(n.description)}</p>${/^https?:/.test(n.link)?`<p><a class="btn" href="${e(n.link)}" target="_blank" rel="noopener">Learn more</a></p>`:""}</div>`).join("")}</div></section>`:"";
+function wall(){const w=$("#wall");if(!w)return;const arc=w.classList.contains("arc"),g=D.gallery,n=Math.max(g.length,Math.ceil(18/g.length)*g.length),T=[];
+for(let k=0;k<n;k++){const d=document.createElement("div");d.style.backgroundImage=`url("${g[k%g.length].image}")`;d.dataset.i=k%g.length;w.append(d);T.push(d)}
+let pos=0,down=null,moved=0;const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+w.onpointerdown=ev=>{down=ev.clientX;moved=0};w.onpointermove=ev=>{if(down===null)return;const d=ev.clientX-down;down=ev.clientX;moved+=Math.abs(d);pos-=d/190};
+w.onpointerup=ev=>{down=null;const t=document.elementFromPoint(ev.clientX,ev.clientY);if(moved<6&&t&&t.dataset.i)lb(+t.dataset.i)};w.onpointerleave=()=>down=null;
+(function step(){if(!w.isConnected)return;if(down===null&&!still)pos+=.004;const R=Math.min(760,Math.max(420,w.clientWidth*.5));
+T.forEach((d,k)=>{let o=((k-pos)%n+n*1.5)%n-n/2;if(arc){const sp=Math.min(w.clientWidth/8.2,175),a=Math.abs(o);d.style.visibility=a>4.3?"hidden":"";d.style.transform=`translate3d(${o*sp}px,0,0) rotateY(${-o*11}deg) scale(${.78+a*.13})`;return}const h=o*184/R;d.style.visibility=Math.abs(h)>1.15?"hidden":"";d.style.transform=`translate3d(${R*Math.sin(h)}px,0,${R*(1-Math.cos(h))-120}px) rotateY(${-h}rad)`});requestAnimationFrame(step)})()}
+const ytid=u=>(String(u).match(/(?:youtu\.be\/|v=|\/live\/|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1];
+const shelf=()=>(D.series||[]).length?`<div class="head" style="margin-top:20px"><h2>Sermon series</h2><p>Pick a book to open the series.</p></div><div class="shelf">${D.series.map(b=>`<a class="book" onclick="pickBook(event,this)" href="#/series/${e(b.id)}" style="background-color:${e(b.color||"#2f4a6b")};${b.image?`background-image:url('${e(b.image)}')`:""}"><span>${e(b.title||"Untitled")}</span></a>`).join("")}</div>`:"";
 const PG={
-gallery(){const g=D.gallery||[];return`<div class="ph"><h1>Gallery</h1><p>Moments from our church family.</p></div><section style="padding-top:20px">${g.length?`<div class="gal">${g.map((x,i)=>`<img src="${e(x.image)}" alt="${e(x.title)}" onclick="lb(${i})">`).join("")}</div>`:em("No photos yet")}</section>`},
+series(){const b=(D.series||[]).find(x=>x.id==location.hash.split("/")[2]);if(!b)return`<div class="ph"><h1>Series not found</h1><a class="btn" href="#/sermons">Back to sermons</a></div>`;return`<div class="ph"><h1>${e(b.title)}</h1><p>${e(b.description)}</p><a class="btn" href="#/sermons">Back to sermons</a></div><section><div class="grid">${(b.videos||[]).map((v,k)=>{const id=ytid(v.link);return`<div class="blk">${id?`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${id}" allowfullscreen loading="lazy"></iframe>`:""}<small>${e(v.week||"Week "+(k+1))}</small><h3>${e(v.title)}</h3><p><b>Preacher:</b> ${e(v.preacher)}<br><b>Venue:</b> ${e(v.venue)}</p><p>${e(v.about)}</p>${!id&&web(v.link)?`<a class="btn" href="${e(v.link)}" target="_blank" rel="noopener">Watch</a>`:""}</div>`}).join("")||em("No videos yet")}</div></section>`},
+news(){return annc()||`<div class="ph"><h1>Announcements</h1><p>Nothing new right now.</p></div>`},
+live(){const l=D.live||{};if(!l.on)return`<div class="ph"><h1>No live stream right now</h1><p>Check back soon.</p></div>`;return`<div class="ph"><h1>${e(l.title||"Live service")}</h1><p>${e(l.when)}</p></div><div class="det" style="padding-top:0"><div class="facts">${[["Preaching",l.preacher],["Worship leader",l.worship],["Sermon series",l.series]].map(([n,v])=>`<div><small>${n}</small><b>${e(v||"To be announced")}</b></div>`).join("")}</div><p>${e(l.note)}</p>${web(l.link)?`<a class="btn" href="${e(l.link)}" target="_blank" rel="noopener">Watch Live</a>`:"<p>The stream link will be posted soon.</p>"}</div>`},
+sermons(){const L=D.sermons||[];return`<div class="ph"><h1>Sermon videos</h1><p>Watch or rewatch our messages.</p>${sr()}</div>${shelf()}<section style="padding-top:20px">${L.length?`<div class="grid">${L.map(v=>{const id=(String(v.link).match(/(?:youtu\.be\/|v=|\/live\/|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1];return`<div class="card blk" style="justify-content:flex-start">${id?`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${id}" allowfullscreen loading="lazy" title="${e(v.title)}"></iframe>`:""}<h3>${e(v.title)}</h3><small>${e([v.speaker,v.series,v.date].filter(Boolean).join(", "))}</small>${!id&&web(v.link)?`<p><a class="btn" href="${e(v.link)}" target="_blank" rel="noopener">Watch</a></p>`:""}</div>`}).join("")}</div>`:em("No sermons yet")}</section>`},
+gallery(){const g=D.gallery||[];return`<div class="ph">${D.site.galleryStyle=="arc"?'<small class="eb">Behind the moments</small>':""}<h1>Gallery</h1><p>Moments from our church family.</p></div><section style="padding-top:20px">${g.length?(D.site.galleryStyle!="grid"?`<div class="wall ${D.site.galleryStyle=="arc"?"arc":""}" id="wall"></div>`:`<div class="gal">${g.map((x,i)=>`<img src="${e(x.image)}" alt="${e(x.title)}" onclick="lb(${i})">`).join("")}</div>`):em("No photos yet")}</section>`},
 contact(){return`<div class="ph"><h1>Contact us</h1><p>We would love to hear from you.</p></div><section style="padding-top:20px"><div class="det" style="padding-top:0"><div class="blk"><input class="search" id="cn" placeholder="Your name" style="max-width:none;border-radius:12px;margin:0 0 12px"><textarea class="search" id="cm" placeholder="Your message" style="max-width:none;border-radius:12px;margin:0 0 12px;min-height:130px"></textarea><button class="btn" onclick="sendMail()">Send message</button></div></div></section>${visit(D.site)}`},
 about(){const a=D.about||{};return`<div class="det-hero" style="${bg(a.image)}"><h1>${e(a.heroTitle)}</h1></div>
 <section><div class="head"><h2>${e(a.mission)}</h2><p>${e(a.intro)}</p></div></section>
 <section class="dark"><div class="head"><h2>Who we are</h2></div><div class="grid"><div class="blk"><h3>Our beliefs</h3><p>${e(a.beliefs)}</p></div><div class="blk"><h3>Our values</h3><p>${e(a.values)}</p></div></div></section>
-<section><div class="split"><div class="pimg" style="${bg(a.pastorImage,"#333")}"></div><div><h2>${e(a.pastorName)}</h2><p>${e(a.pastorText)}</p></div></div></section>
-${(a.leaders||[]).length?`<section><div class="head"><h2>Our leaders</h2></div><div class="grid">${a.leaders.map(l=>`<div class="blk"><div class="pimg" style="${bg(l.image,"#333")}"></div><h3 style="margin-top:14px">${e(l.name)}</h3><b>${e(l.role)}</b><p>${e(l.text)}</p></div>`).join("")}</div></section>`:""}
+<section><div class="head"><h2>${e(a.pastorTitle||"Our Pastors")}</h2></div><div class="split"><div class="pimg" style="${bg(a.pastorImage,"#333")}"></div><div><h2>${e(a.pastorName)}</h2><p>${e(a.pastorText)}</p></div></div></section>
+${(a.leaders||[]).length?`<section><div class="head"><h2>Our leaders</h2></div><div class="leaders">${a.leaders.map(l=>`<div class="blk"><div class="pimg" style="${bg(l.image,"#333")}"></div><h3 style="margin-top:14px">${e(l.name)}</h3><b>${e(l.role)}</b><p>${e(l.text)}</p></div>`).join("")}</div></section>`:""}
 <section class="dark"><div class="head"><h2>What to expect</h2></div><div class="det" style="padding:0"><p>${e(a.expect)}</p></div></section>
 <section><div class="head"><h2>Ready to plan your visit?</h2><p>Make plans to join us this Sunday!</p><br><a class="btn" href="#/events">See events</a></div></section>${(D.blocks||[]).filter(b=>b.page=="about").map(blk).join("")}`},
 events(){return`<div class="ph"><h1>Events</h1><p>Mark your calendar and bring someone with you.</p>${sr()}</div><section style="padding-top:20px">${cards(D.events,"event")||em("No events yet")}${D.activities.length?`<div class="head" style="margin:50px auto 24px"><h2>Activities</h2></div>${cards(D.activities,"activity")}`:""}</section>`},
 serve(){return`<div class="ph"><h1>Serve</h1><p>Use your gifts on a team that makes an eternal impact.</p>${sr()}</div><section style="padding-top:20px">${cards(D.ministries,"ministry",1)}</section>`},
 groups(){return`<div class="ph"><h1>Groups</h1><p>Find your people. Join a small group and grow in faith together.</p>${sr()}</div><section style="padding-top:20px">${cards(D.groups,"group",1)||em("No groups yet")}</section>`},
 giving(){const g=D.giving||{};return`<div class="ph"><h1>${e(g.title)}</h1><p>${e(g.intro)}</p>${g.link?`<br><a class="btn" href="${e(g.link)}" target="_blank" rel="noopener">Give now</a>`:""}</div><section style="padding-top:20px"><div class="det"><p>${e(g.details)}</p></div></section>`}};
-function route(){const a=$("#app");a.style.animation="none";a.offsetHeight;a.style.animation="";const p=location.hash.slice(2).split("/");
+const ORDER=["","s","news","giving","groups","group","serve","ministry","events","event","activity","sermons","live","gallery","about","contact"];let lastHash=null,pgI=0,pgPos=0,pgVel=0,pgTo=0;
+function extras(){const s=D.site;document.body.classList.toggle("hglow",s.heroStyle=="glow");const L=(t,x)=>`<div><b>${t}</b>${x.map(([n,h])=>`<a href="#/${h}">${n}</a>`).join("")}</div>`;
+$("#bigfoot").innerHTML=s.footerStyle=="hills"?`<div class="bf"><div class="bt"><div class="bl"><h3>${e(s.churchName)}</h3><p>${e(s.heroSub)}</p><div class="bs">${[["facebook","Facebook"],["youtube","YouTube"]].filter(x=>s[x[0]]).map(x=>`<a href="${e(s[x[0]])}" target="_blank" rel="noopener">${x[1]}</a>`).join("")}</div></div><nav class="c">${L("Church",[["About","about"],["Contact","contact"],["Give","giving"]])}${L("Get involved",[["Serve","serve"],["Groups","groups"],["Events","events"]])}${L("Watch",[["Sermons","sermons"],["Gallery","gallery"],["News","news"]])}</nav></div><p class="bc">© ${new Date().getFullYear()} ${e(s.churchName)}.</p><div class="sky"><div class="big">${e(s.footerWord||s.churchName)}</div><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dc243"/><stop offset="1" stop-color="#2f7a2a"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fa532"/><stop offset="1" stop-color="#1c5a22"/></linearGradient><pattern id="gp" width="5" height="9" patternUnits="userSpaceOnUse"><path d="M1 9L2 2M3.5 9L4 4" stroke="#0f3d12" stroke-opacity=".28" stroke-width=".8"/></pattern></defs><path id="h1" fill="url(#g1)" d="M0 110Q200 40 420 100T800 70T1200 110V300H0Z"/><path fill="url(#gp)" d="M0 110Q200 40 420 100T800 70T1200 110V300H0Z"/><path fill="url(#g2)" d="M0 200Q300 120 600 190T1200 170V300H0Z"/><path fill="url(#gp)" d="M0 200Q300 120 600 190T1200 170V300H0Z"/></svg></div></div>`:""}
+function route(){extras();liveBar();const a=$("#app"),p=location.hash.slice(2).split("/");
+if(location.hash!==lastHash){const n=Math.max(0,ORDER.indexOf(p[0])),dir=n<pgI?"goL":"goR";pgI=n;pgTo=n*((FX&&FX.shift)??60)/50;if(lastHash===null)pgPos=pgTo;lastHash=location.hash;a.style.animation="none";a.offsetHeight;a.style.animation=dir+" .65s cubic-bezier(.22,1,.36,1) backwards"}
 if(PG[p[0]]){$("#app").innerHTML=PG[p[0]]();scrollTo(0,0)}else if(["ministry","event","activity","group"].includes(p[0])){$("#app").innerHTML=detail(p[0],p[1]);scrollTo(0,0)}
-else{$("#app").innerHTML=home();p[0]=="s"?$("#"+p[1])?.scrollIntoView():scrollTo(0,0)}reveal()}
+else{a.innerHTML=home();p[0]=="s"?$("#"+p[1])?.scrollIntoView():scrollTo(0,0)}reveal();wall()}
 </script></body></html>
